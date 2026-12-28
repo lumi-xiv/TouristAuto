@@ -2,6 +2,7 @@ name: TouristAuto
 author: Lumi
 punchline: Finish your sightseeing log.
 repo_url: https://github.com/lumi-xiv/TouristAuto
+icon_url: https://raw.githubusercontent.com/lumi-xiv/TouristAuto/main/icon.png
 description: |-
   Helps you complete the sightseeing log, up to doing it for you.
   Needs MappingTheRealm and vnavmesh: type "/tauto plugins" to see what is missing.

@@ -8,7 +8,6 @@ $ErrorActionPreference = 'Stop'
 $plugin = Get-Content $Manifest -Raw | ConvertFrom-Json -AsHashtable
 $download = "$($plugin.RepoUrl)/releases/download/v$($plugin.AssemblyVersion)/latest.zip"
 
-$plugin.IconUrl = $plugin.RepoUrl.Replace('https://github.com/', 'https://raw.githubusercontent.com/') + '/main/icon.png'
 $plugin.DownloadLinkInstall = $download
 $plugin.DownloadLinkUpdate = $download
 $plugin.LastUpdate = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds()
