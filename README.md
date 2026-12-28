@@ -40,7 +40,7 @@ All 340 vistas were reached and checked in game with version 0.1.0.0, on one com
 2. Under **Custom Plugin Repositories**, paste this address, click **+**, then save:
 
    ```text
-   https://github.com/lumi-xiv/TouristAuto/releases/latest/download/pluginmaster.json
+   https://raw.githubusercontent.com/lumi-xiv/DalamudPlugins/main/pluginmaster.json
    ```
 
 3. Type `/xlplugins`, search for **TouristAuto** and install it.
