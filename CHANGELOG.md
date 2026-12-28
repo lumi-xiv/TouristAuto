@@ -4,9 +4,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 For the versions before TouristAuto, see [Tourist](https://github.com/foophoof/Tourist) and [TouristMod](https://github.com/alydevs/TouristMod).
 
-## [Unreleased]
+## [0.1.0.0] - 2026-12-28
 
-First version of TouristAuto, 0.1.0.0, rewritten from TouristMod.
+First version of TouristAuto, rewritten from TouristMod.
 
 ### Added
 
