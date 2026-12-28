@@ -9,8 +9,6 @@ A Dalamud plugin for Final Fantasy XIV that helps you complete the sightseeing l
 > [!WARNING]
 > TouristAuto can move your character on its own. Square Enix forbids third-party tools, and automation can get your account suspended or banned. Use it at your own risk, and stay in front of the game while it runs.
 
-**Not released yet:** there is nothing to install from this page for now.
-
 ## What it does
 
 - Shows when each vista is available (Eorzea time and weather), with countdowns
@@ -35,6 +33,18 @@ All 340 vistas were reached and checked in game with version 0.1.0.0, on one com
 ### Alerts
 
 ![The notification settings, and below them two examples of alerts in the chat](docs/images/notifications.jpg)
+
+## Installation
+
+1. In game, type `/xlsettings` and open the **Experimental** tab.
+2. Under **Custom Plugin Repositories**, paste this address, click **+**, then save:
+
+   ```text
+   https://github.com/lumi-xiv/TouristAuto/releases/latest/download/pluginmaster.json
+   ```
+
+3. Type `/xlplugins`, search for **TouristAuto** and install it.
+4. Type `/tauto plugins`: it shows the other plugins it needs, and installs the missing ones.
 
 ## Other plugins it needs
 
