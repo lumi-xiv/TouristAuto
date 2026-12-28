@@ -2,6 +2,10 @@
 
 A Dalamud plugin for Final Fantasy XIV that helps you complete the sightseeing log, up to doing it for you: it picks the vistas that are open, travels to them and performs the emote.
 
+![Numbered points and coloured lines drawn along the front of a tower in Kugane](docs/images/route.jpg)
+
+*Part of the route of vista #168, Shiokaze Hostelry, with its 51 jumps: green lines are walked, yellow lines are jumped.*
+
 > [!WARNING]
 > TouristAuto can move your character on its own. Square Enix forbids third-party tools, and automation can get your account suspended or banned. Use it at your own risk, and stay in front of the game while it runs.
 
@@ -18,6 +22,20 @@ A Dalamud plugin for Final Fantasy XIV that helps you complete the sightseeing l
 
 All 340 vistas were reached and checked in game with version 0.1.0.0, on one computer running at about 50 fps.
 
+### The list of vistas
+
+![The main window, with the vista #002 open: its emote, its time, its weather and when it opens next](docs/images/main.jpg)
+
+*The yellow line is a test mode, where vistas already done count as not done.*
+
+### Jump puzzles
+
+![The jump puzzles window: seven vistas with their zone, number of jumps, tries and a Go button](docs/images/jump-puzzles.jpg)
+
+### Alerts
+
+![The notification settings, and below them two examples of alerts in the chat](docs/images/notifications.jpg)
+
 ## Other plugins it needs
 
 | Plugin | | What for |
@@ -27,7 +45,9 @@ All 340 vistas were reached and checked in game with version 0.1.0.0, on one com
 | [Lifestream](https://github.com/NightmareXIV/Lifestream) | recommended | the aethernet in cities; 16 vistas cannot be reached without it |
 | [NotificationMaster](https://github.com/NightmareXIV/NotificationMaster) | optional | Windows notifications |
 
-`/tauto plugins` shows which ones are missing.
+`/tauto plugins` shows which ones are missing:
+
+![The plugins window: three plugins found, NotificationMaster missing with a button to install it](docs/images/plugins.jpg)
 
 ## Commands
 
