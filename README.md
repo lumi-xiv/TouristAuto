@@ -1,0 +1,68 @@
+# TouristAuto
+
+A Dalamud plugin for Final Fantasy XIV that helps you complete the sightseeing log, up to doing it for you: it picks the vistas that are open, travels to them and performs the emote.
+
+> [!WARNING]
+> TouristAuto can move your character on its own. Square Enix forbids third-party tools, and automation can get your account suspended or banned. Use it at your own risk, and stay in front of the game while it runs.
+
+> [!NOTE]
+> Not released yet. There is nothing to install from this page for now.
+
+## What it does
+
+- Shows when each vista is available (Eorzea time and weather), with countdowns
+- Warns you before a vista opens or closes, in the chat or with a Windows notification
+- Travels to a vista when you press **Go**, and performs its emote
+- Runs a **tour** of the vistas you have not done, in an order that follows their time and weather
+- Plays recorded routes for the vistas that need jumps
+- Adds markers for the A Realm Reborn vistas, and hides the vistas you have not unlocked yet
+
+All 340 vistas were reached and checked in game with version 0.1.0.0, on one computer running at about 50 fps.
+
+## Other plugins it needs
+
+| Plugin | | What for |
+| --- | --- | --- |
+| [MappingTheRealm](https://github.com/PunishXIV/MappingTheRealm) | required | the trips to the vistas |
+| [vnavmesh](https://github.com/awgil/ffxiv_navmesh) | required | the recorded jump routes, and a second try when a trip fails |
+| [Lifestream](https://github.com/NightmareXIV/Lifestream) | recommended | the aethernet in cities; 16 vistas cannot be reached without it |
+| [NotificationMaster](https://github.com/NightmareXIV/NotificationMaster) | optional | Windows notifications |
+
+`/tauto plugins` shows which ones are missing.
+
+## Commands
+
+`/tauto` is short for `/touristauto`.
+
+| Command | |
+| --- | --- |
+| `/tauto` | open the sightseeing log window |
+| `/tauto tour` | open the automatic tour |
+| `/tauto puzzles` | open the jump puzzles |
+| `/tauto plugins` | list the plugins it works with |
+| `/tauto report` | open the report window, useful when something fails |
+
+## Good to know
+
+- Entering a duty, or pressing Stop, ends a tour.
+- Jumps depend on the frame rate. Below 25 fps the plugin refuses to jump. Frame rates between 25 and 45, and above 51, have not been tested.
+- A tour can keep the screen on: with the screen off, the game may slow down and miss its jumps.
+- Turn off TouristMod while you use TouristAuto: both watch the same function of the game.
+
+## Credits
+
+TouristAuto is based on the work of:
+
+- **Anna**, who wrote the original Tourist
+- **foophoof**, who maintains [Tourist](https://github.com/foophoof/Tourist)
+- **alydev**, who wrote [TouristMod](https://github.com/alydevs/TouristMod), the version this one started from
+
+The weather forecast is ported from [FFXIVWeather.Lumina](https://github.com/karashiiro/FFXIVWeather.Lumina) by karashiiro (MIT).
+
+If you only want to know when vistas are open, without any automation, use the original Tourist: it is in the official plugin list.
+
+## Licence
+
+[EUPL-1.2](LICENSE), like the projects it comes from.
+
+FINAL FANTASY XIV © SQUARE ENIX. This project is not affiliated with Square Enix.

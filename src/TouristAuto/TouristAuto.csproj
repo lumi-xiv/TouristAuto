@@ -1,0 +1,23 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+
+    <PropertyGroup>
+        <Version>0.1.0.0</Version>
+        <PackageLicenseExpression>EUPL-1.2</PackageLicenseExpression>
+        <RootNamespace>TouristAuto</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="NotificationMasterAPI" Version="1.0.0.4" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Include="Data\vistas.jsonc" LogicalName="TouristAuto.Data.vistas.jsonc" />
+        <EmbeddedResource Include="Data\checks.jsonc" LogicalName="TouristAuto.Data.checks.jsonc" />
+    </ItemGroup>
+
+    <!-- Dalamud reads the icon of a local plugin from images/icon.png, next to the DLL. -->
+    <ItemGroup>
+        <None Include="..\..\icon.png" Link="images\icon.png" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+</Project>

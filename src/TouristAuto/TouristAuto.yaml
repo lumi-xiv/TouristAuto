@@ -1,0 +1,21 @@
+name: TouristAuto
+author: Lumi
+punchline: Finish your sightseeing log.
+description: |-
+  Helps you complete the sightseeing log, on the way to doing it fully automatically.
+
+  - Shows when each vista is available (Eorzea time and weather), with countdowns
+  - Notifies you before a vista opens or closes (NotificationMaster or chat)
+  - Adds markers for ARR vistas, coloured by state
+  - Hides vistas you have not unlocked yet (ARR 21-80, expansion quests)
+  - Opens vista locations on your map, distance to each vista in your zone
+  - Travels to a vista with MappingTheRealm, with corrected positions for hard-to-reach spots
+  - Plays recorded jump puzzle routes (vnavmesh)
+
+  Based on Tourist by Anna, maintained by foophoof, and TouristMod by alydev. EUPL-1.2.
+tags:
+  - Utility
+  - Sightseeing
+  - Log
+  - Vista
+  - Completion

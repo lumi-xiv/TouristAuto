@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <IsPackable>false</IsPackable>
+        <OutputType>Exe</OutputType>
+        <RootNamespace>TouristAuto.Tests</RootNamespace>
+    </PropertyGroup>
+
+    <!-- The pure domain code is compiled straight into the tests: no Dalamud or Lumina needed. -->
+    <ItemGroup>
+        <Compile Include="..\..\src\TouristAuto\Domain\**\*.cs" Link="Domain\%(RecursiveDir)%(Filename)%(Extension)" />
+        <Compile Include="..\..\src\TouristAuto\Routes\Domain\**\*.cs" Link="Routes\Domain\%(RecursiveDir)%(Filename)%(Extension)" />
+    </ItemGroup>
+    <ItemGroup>
+      <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+      <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2">
+        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        <PrivateAssets>all</PrivateAssets>
+      </PackageReference>
+      <PackageReference Include="xunit.v3" Version="4.0.4" />
+    </ItemGroup>
+
+</Project>

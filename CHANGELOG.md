@@ -1,0 +1,25 @@
+# Changelog
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+For the versions before TouristAuto, see [Tourist](https://github.com/foophoof/Tourist) and [TouristMod](https://github.com/alydevs/TouristMod).
+
+## [Unreleased]
+
+First version of TouristAuto, 0.1.0.0, rewritten from TouristMod.
+
+### Added
+
+- Go: travel to a vista, land, and perform its emote
+- Automatic tour of the remaining vistas, following their time and weather, which goes on after most failures
+- Recorded routes for the vistas that need jumps, with up to 3 new tries after a fall
+- Route recorder and editor, and a window for the jump puzzles
+- Exact zone of each vista, read from the game files, so that the emote is performed where it counts
+- Check of the 340 vistas, and a report window with the reason of each failure
+- List of the plugins it works with, showing which ones are missing
+- Option to keep the screen on during a tour
+
+### Changed
+
+- Much smaller: the game data libraries are no longer shipped with the plugin
+- Trips go through MappingTheRealm, with vnavmesh as a second try

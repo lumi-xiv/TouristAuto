@@ -1,0 +1,685 @@
+// Corrections per vista number (1-based). Positions are world coordinates (X, Y = height, Z) of a spot
+// reachable by vnavmesh near the vista, from TouristMod by alydev (18/08/2026). Comments say where the vista is.
+// A position inside the zone where the game accepts the emote is where the emote is played. Outside (17 of them,
+// 26/12/2026), it is only an approach, for a trip that finds no way to the vista.
+// "jumpPuzzle": the vista needs jumps vnavmesh cannot do; travel stops at "start" (if known) and shows "guide".
+// "route": the same with 3 jumps at most, too few for a puzzle: often a way on foot from a place where a mount can land.
+{
+  "vistas": {
+    // Recorded by Lumi on 20/12/2026 (/tauto record 9), redone in the route editor on 21/12/2026: 5 points, 2
+    // running jumps, the walk up to the first takeoff left to the trip. 4 replays out of 4 went through (22:51-22:52).
+    "9": {
+        "comment": "On top of a shelf: jump onto the furniture on the left, then onto the shelf (Lumi, 20/12/2026)",
+        "route": {
+            "author": "Lumi",
+            "checked": { "by": "Lumi", "date": "2026-12-21" },
+            "route": [
+                { "at": [81.34, 10.00, -169.57], "jump": true },
+                { "at": [82.29, 10.90, -169.08] },
+                { "at": [82.27, 10.90, -169.05], "jump": true },
+                { "at": [81.89, 12.70, -168.38] },
+                { "at": [81.38, 12.70, -167.51] }
+            ]
+        }
+    },
+    "22": { "position": [211.50587, 113.49627, -216.74307], "comment": "Inside, on a ledge of the wall, to the left of the door" },
+    "31": { "position": [-428.5311, 69.81996, 28.43267] },
+    "32": { "position": [382.1901, 5.188155, 198.83205] },
+    // Recorded by Lumi on 20/12/2026 (/tauto record 35), redone in the route editor on 21/12/2026: 14 points, 6 jumps.
+    // Jumps 1, 5, 9 and 11 are small hops (forward and jump together, from standing still), jumps 3 and 7 running
+    // jumps (jump 3 as a hop failed). Last point on the vista point (x/z from the game data). As running jumps, the
+    // hops took off up to 90 degrees off and failed 2 trips out of 4; as hops: 0 degrees off, landings within 0.16y.
+    // Point 6 moved 0.15y towards point 7 on 24/12/2026: vnavmesh lets go about 0.25y past it, and a long landing
+    // (0.26y past the old point) left jump 7 without speed, 1 fall out of 12.
+    "35": {
+        "jumpPuzzle": {
+            "author": "Lumi",
+            "checked": { "by": "Lumi", "date": "2026-12-21" },
+            "route": [
+                { "at": [97.12, 55.49, -471.86], "jump": true, "standing": true },
+                { "at": [97.77, 57.22, -472.07] },
+                { "at": [97.74, 57.22, -472.25], "jump": true },
+                { "at": [97.27, 59.57, -474.80] },
+                { "at": [96.65, 61.10, -476.79], "jump": true, "standing": true },
+                { "at": [96.43, 62.09, -478.18] },
+                { "at": [96.41, 62.09, -478.39], "jump": true },
+                { "at": [95.94, 63.45, -482.33] },
+                { "at": [93.31, 64.89, -484.92] },
+                { "at": [93.26, 65.04, -485.04], "jump": true, "standing": true },
+                { "at": [93.79, 66.61, -486.05] },
+                { "at": [93.88, 66.90, -486.38], "jump": true, "standing": true },
+                { "at": [94.74, 68.31, -486.33] },
+                { "at": [96.70, 70.38, -486.02] }
+            ]
+        }
+    },
+    "36": { "position": [-301.0401, 5.3800077, -570.60455], "comment": "Inside the house, upstairs, above the door" },
+    "38": { "position": [171.93164, 17.499977, -266.29816], "comment": "On the weapon racks: jump from one to the other" },
+    "39": { "position": [97.25184, 2.5988786, -73.968216] },
+    "45": { "position": [-340.97287, 21.293953, 625.1788] },
+    // Route made by Lumi on 27/12/2026: down the cliff, then off a ledge onto the branch, no jump. 4 replays out of 4.
+    "50": {
+        "position": [-286.03262, -8.654527, 272.75266], "comment": "On a branch sticking out of the cliff, below the edge",
+        "route": {
+            "author": "Lumi",
+            "checked": { "by": "Lumi", "date": "2026-12-27" },
+            "route": [
+                { "at": [-286.03, -8.65, 272.75] },
+                { "at": [-286.03, -8.44, 274.35] },
+                { "at": [-286.37, -8.42, 274.86] },
+                { "at": [-288.36, -17.84, 277.73] },
+                { "at": [-289.20, -19.69, 278.71] },
+                { "at": [-292.32, -22.62, 282.06] },
+                { "at": [-294.39, -25.64, 283.65] },
+                { "at": [-295.79, -27.30, 285.66] },
+                { "at": [-297.57, -28.93, 288.03] },
+                { "at": [-299.93, -31.18, 291.40] },
+                { "at": [-300.78, -32.71, 293.48] }
+            ]
+        }
+    },
+    "63": { "position": [34.256702, 36.56745, 213.31671] },
+    "66": { "position": [-73.622925, 73.56991, -196.73103] },
+    "69": { "position": [190.3045, 234.47398, 406.9958], "comment": "On one of the lamps hanging in the middle of the building" },
+    "70": { "position": [-483.05612, 209.48744, -279.20096] },
+    "72": { "position": [-683.1892, 315.5668, 373.26578] },
+    "104": { "position": [867.34906, 47.032375, -32.1302] },
+    // Route made by Lumi on 27/12/2026: the mount slides off the top, so land beside it and step up. 1 replay out of 1.
+    "112": {
+        "route": {
+            "author": "Lumi",
+            "checked": { "by": "Lumi", "date": "2026-12-27" },
+            "route": [
+                { "at": [-622.67, 157.18, 671.07] },
+                { "at": [-622.92, 158.57, 672.81] }
+            ]
+        }
+    },
+    "117": { "position": [543.2363, 219.76675, 652.7301] },
+    // Route made by Lumi on 27/12/2026, reworked from the geometry of the game: up the chain, then a small hop off the edge
+    // of the beam onto the lantern. Walked at the end: running flew 10.8y out. 3 trips out of 3 in the zone.
+    "124": {
+        "route": {
+            "author": "Lumi",
+            "checked": { "by": "Lumi", "date": "2026-12-27" },
+            "route": [
+                { "at": [354.79, 174.71, 103.82] },
+                { "at": [355.09, 173.96, 103.11] },
+                { "at": [356.29, 176.23, 100.18] },
+                { "at": [360.47, 186.49, 89.97] },
+                { "at": [364.43, 196.49, 80.06] },
+                { "at": [368.33, 206.39, 70.26], "walk": true },
+                { "at": [370.32, 211.51, 65.20], "walk": true },
+                { "at": [368.29, 206.60, 65.14], "jump": true, "runUp": 0.01 },
+                { "at": [369.08, 205.13, 62.62], "walk": true },
+                { "at": [369.83, 205.56, 62.09] }
+            ]
+        }
+    },
+    // Route made by Lumi on 27/12/2026: the vista is on a 52 degree slope no mount lands on; up on foot from below. 3 replays
+    // out of 3. The last point is 0.6y from the vista, where Lumi stood.
+    "127": {
+        "route": {
+            "author": "Lumi",
+            "checked": { "by": "Lumi", "date": "2026-12-27" },
+            "route": [
+                { "at": [30.08, -155.74, 804.81] },
+                { "at": [37.72, -143.62, 820.76] },
+                { "at": [45.60, -134.53, 842.76] }
+            ]
+        }
+    },
+    "133": { "position": [-392.68234, 113.04094, 122.56957] },
+    "140": { "position": [-595.59674, -169.00003, -366.43912], "comment": "Inside the structure, on the left wall" },
+    // Route made by Lumi on 27/12/2026: the vista is on a ledge 0.6y wide at the foot of a wall, where no mount fits. Land on
+    // top of the wall and walk off it, 21y down along the wall. 2 replays out of 2.
+    "142": {
+        "route": {
+            "author": "Lumi",
+            "checked": { "by": "Lumi", "date": "2026-12-27" },
+            "route": [
+                { "at": [170.17, 30.34, 310.14], "walk": true },
+                { "at": [169.36, 29.95, 308.20], "walk": true },
+                { "at": [168.26, 8.64, 306.13], "walk": true },
+                { "at": [168.11, 8.52, 304.28] }
+            ]
+        }
+    },
+    "153": { "position": [181.46855, 165.69328, -782.3936] },
+    "162": { "position": [678.4738, 70, 512.5864], "comment": "In the tunnel, between the crates on the right, before the spiral stairs. Talk to the NPC to get in" },
+    "163": { "position": [-777.7409, 240.90013, 28.044926] },
+    // Route by Lumi, recorded and reworked in the route editor on 23/12/2026: 55 points, 21 jumps (9 from standing still,
+    // 4 after a short run-up, the rest running). 2 full trips out of 2 went through on 23/12/2026 (0:42 and 0:39).
+    // Most sensitive jump: point 13, on a slope. After a short run-up it landed 1 to 1.3y past the recorded point, and once went over the edge.
+    // From standing still since 26/12/2026: lands within 0.1y of it, 3 passes out of 3, 1 full trip out of 1 (02:18).
+    // Point 42 moved 0.11y back and given a run-up on 24/12/2026: as a running jump it could leave without speed, right
+    // after landing 0.35y from it (1 fall). 6 passes out of 6 since, 5 full trips out of 5 (03:16-03:22).
+    "165": {
+        "jumpPuzzle": {
+            "author": "Lumi",
+            "checked": { "by": "Lumi", "date": "2026-12-26" },
+            "route": [
+                { "at": [-71.39, 18.00, -163.64] },
+                { "at": [-71.08, 18.00, -163.74] },
+                { "at": [-71.08, 18.00, -163.74], "jump": true, "standing": true },
+                { "at": [-70.48, 19.58, -163.79] },
+                { "at": [-70.46, 19.59, -164.12], "jump": true, "standing": true },
+                { "at": [-67.82, 20.38, -164.21] },
+                { "at": [-50.72, 20.31, -164.39] },
+                { "at": [-50.73, 20.04, -165.02] },
+                { "at": [-50.74, 19.93, -165.27], "jump": true },
+                { "at": [-50.76, 18.84, -167.38] },
+                { "at": [-50.76, 18.82, -172.11], "jump": true },
+                { "at": [-50.71, 20.79, -176.74] },
+                { "at": [-48.70, 22.17, -178.50], "jump": true, "standing": true },
+                { "at": [-48.65, 23.94, -179.63] },
+                { "at": [-49.07, 24.07, -179.91] },
+                { "at": [-61.82, 31.72, -180.44], "jump": true },
+                { "at": [-67.37, 29.05, -182.57] },
+                { "at": [-68.09, 28.58, -182.87], "jump": true },
+                { "at": [-72.05, 29.80, -184.11] },
+                { "at": [-79.72, 29.80, -184.13] },
+                { "at": [-79.73, 29.47, -180.33] },
+                { "at": [-79.65, 29.47, -180.13], "jump": true, "runUp": 0.03 },
+                { "at": [-80.73, 31.05, -180.03] },
+                { "at": [-81.17, 31.41, -180.03], "jump": true, "runUp": 0.06 },
+                { "at": [-81.21, 33.21, -181.63] },
+                { "at": [-80.77, 33.21, -181.66], "jump": true },
+                { "at": [-76.96, 34.31, -181.59] },
+                { "at": [-76.96, 34.31, -181.59], "jump": true, "standing": true },
+                { "at": [-76.95, 35.80, -183.00] },
+                { "at": [-76.99, 36.97, -184.50], "jump": true, "standing": true },
+                { "at": [-77.04, 38.26, -184.80] },
+                { "at": [-77.04, 38.26, -184.80], "jump": true, "standing": true },
+                { "at": [-77.06, 39.97, -185.49] },
+                { "at": [-80.87, 39.97, -185.50] },
+                { "at": [-80.91, 39.97, -185.16], "jump": true },
+                { "at": [-81.25, 41.71, -182.25] },
+                { "at": [-81.19, 41.71, -181.98], "jump": true, "runUp": 0.12 },
+                { "at": [-81.11, 43.51, -184.65] },
+                { "at": [-80.79, 43.51, -184.57], "jump": true },
+                { "at": [-75.96, 43.61, -184.16] },
+                { "at": [-75.93, 43.61, -184.44] },
+                { "at": [-75.70, 43.61, -184.47], "jump": true, "runUp": 0.15 },
+                { "at": [-72.68, 45.31, -184.52] },
+                { "at": [-72.53, 45.31, -184.52], "jump": true, "standing": true },
+                { "at": [-72.76, 46.96, -185.63] },
+                { "at": [-84.91, 52.09, -190.99] },
+                { "at": [-85.13, 52.27, -191.27], "jump": true, "standing": true },
+                { "at": [-86.80, 53.36, -195.36] },
+                { "at": [-86.99, 53.36, -199.86] },
+                { "at": [-87.14, 53.36, -200.09], "jump": true },
+                { "at": [-90.58, 53.36, -204.00] },
+                { "at": [-92.98, 53.40, -203.60] },
+                { "at": [-92.33, 55.57, -199.90], "jump": true, "standing": true },
+                { "at": [-92.02, 56.51, -198.17] },
+                { "at": [-91.71, 56.51, -196.43] }
+            ]
+        }
+    },
+    // Route by Lumi, every point taken in game on 22/12/2026 (route editor): 106 points, 51 jumps (8 from standing
+    // still, 25 after a short run-up, the rest running). Last point under the vista point (x/z from the game data,
+    // kept at floor height: the vista point is 1.4y up). Full trip on 22/12/2026 03:10 went through in 1:38.
+    "168": {
+        "comment": "Kugane tower jump puzzle",
+        "jumpPuzzle": {
+            "author": "Lumi",
+            "checked": { "by": "Lumi", "date": "2026-12-22" },
+            "route": [
+                { "at": [-41.65, 14.03, -36.68], "jump": true, "standing": true },
+                { "at": [-41.06, 15.49, -37.50] },
+                { "at": [-40.91, 15.52, -38.09] },
+                { "at": [-40.85, 15.51, -38.27], "jump": true, "runUp": 0.03 },
+                { "at": [-39.41, 17.21, -38.40] },
+                { "at": [-39.28, 17.21, -37.92], "jump": true, "runUp": 0.05 },
+                { "at": [-36.80, 17.41, -39.10] },
+                { "at": [-36.43, 17.41, -39.10], "jump": true, "runUp": 0.06 },
+                { "at": [-33.82, 19.21, -38.91] },
+                { "at": [-33.63, 19.21, -38.91], "jump": true },
+                { "at": [-30.40, 20.91, -38.75] },
+                { "at": [-30.95, 20.91, -39.25], "jump": true },
+                { "at": [-31.81, 22.63, -40.07] },
+                { "at": [-28.71, 25.45, -50.00] },
+                { "at": [-28.68, 25.42, -68.76] },
+                { "at": [-39.07, 25.32, -78.52] },
+                { "at": [-42.24, 25.14, -78.78], "jump": true },
+                { "at": [-43.13, 26.60, -78.85], "jump": true },
+                { "at": [-46.32, 26.60, -79.11] },
+                { "at": [-51.23, 26.60, -80.76], "jump": true, "standing": true },
+                { "at": [-52.47, 28.30, -81.71], "jump": true, "runUp": 0.01 },
+                { "at": [-54.01, 30.01, -82.91] },
+                { "at": [-54.01, 30.01, -82.44], "jump": true },
+                { "at": [-54.09, 31.72, -80.36] },
+                { "at": [-45.72, 40.55, -70.63], "jump": true, "runUp": 0.01 },
+                { "at": [-46.55, 42.11, -70.27] },
+                { "at": [-46.44, 42.11, -70.47] },
+                { "at": [-46.83, 42.11, -70.45], "jump": true, "runUp": 0.07 },
+                { "at": [-49.58, 43.81, -70.30] },
+                { "at": [-49.74, 43.81, -70.44], "jump": true, "runUp": 0.06 },
+                { "at": [-52.57, 45.31, -70.32] },
+                { "at": [-52.24, 45.31, -70.31], "jump": true },
+                { "at": [-49.59, 47.11, -70.25] },
+                { "at": [-49.58, 47.11, -70.64] },
+                { "at": [-49.35, 47.11, -70.65], "jump": true, "runUp": 0.08 },
+                { "at": [-46.45, 48.91, -70.69] },
+                { "at": [-46.47, 48.91, -70.95], "jump": true },
+                { "at": [-47.94, 50.64, -70.28] },
+                { "at": [-52.80, 52.10, -67.08], "jump": true, "runUp": 0.02 },
+                { "at": [-54.37, 53.57, -66.67], "jump": true, "runUp": 0.01 },
+                { "at": [-53.70, 54.51, -64.93] },
+                { "at": [-54.78, 54.63, -63.59] },
+                { "at": [-56.96, 55.11, -62.47] },
+                { "at": [-55.80, 56.48, -59.60], "jump": true },
+                { "at": [-54.53, 57.74, -58.24] },
+                { "at": [-54.48, 57.73, -56.57], "jump": true, "standing": true },
+                { "at": [-55.02, 59.53, -55.83], "jump": true, "runUp": 0.06 },
+                { "at": [-54.72, 61.31, -58.29] },
+                { "at": [-54.68, 61.31, -57.91], "jump": true },
+                { "at": [-54.47, 62.75, -56.35] },
+                { "at": [-54.57, 62.75, -57.11], "jump": true },
+                { "at": [-55.01, 64.31, -59.54] },
+                { "at": [-55.02, 64.31, -59.81], "jump": true },
+                { "at": [-55.11, 65.93, -62.14] },
+                { "at": [-54.31, 68.47, -64.65] },
+                { "at": [-53.12, 68.03, -65.34] },
+                { "at": [-52.72, 67.49, -65.52], "jump": true, "runUp": 0.09 },
+                { "at": [-49.16, 68.41, -65.78], "jump": true, "runUp": 0.06 },
+                { "at": [-46.86, 70.21, -65.78], "jump": true, "runUp": 0.06 },
+                { "at": [-44.77, 72.01, -65.79] },
+                { "at": [-45.24, 72.01, -65.76], "jump": true },
+                { "at": [-49.23, 73.51, -65.65], "jump": true, "runUp": 0.03 },
+                { "at": [-50.92, 75.11, -66.00] },
+                { "at": [-50.64, 75.11, -65.99], "jump": true, "runUp": 0.10 },
+                { "at": [-47.13, 76.41, -65.89], "jump": true, "runUp": 0.03 },
+                { "at": [-45.48, 77.25, -65.49] },
+                { "at": [-44.23, 77.25, -65.41], "jump": true, "runUp": 0.07 },
+                { "at": [-41.60, 79.05, -65.55] },
+                { "at": [-40.86, 79.05, -65.51], "jump": true, "runUp": 0.06 },
+                { "at": [-39.84, 80.85, -63.62] },
+                { "at": [-40.16, 80.85, -63.27], "jump": true },
+                { "at": [-41.51, 82.25, -61.86] },
+                { "at": [-41.53, 82.25, -61.40], "jump": true },
+                { "at": [-41.54, 82.25, -56.49], "jump": true, "runUp": 0.06 },
+                { "at": [-40.96, 83.75, -55.40] },
+                { "at": [-40.36, 83.75, -55.21] },
+                { "at": [-40.19, 83.75, -54.77], "jump": true },
+                { "at": [-39.11, 85.55, -51.90] },
+                { "at": [-39.24, 85.55, -52.23], "jump": true, "runUp": 0.06 },
+                { "at": [-40.03, 87.35, -54.41], "jump": true, "standing": true },
+                { "at": [-40.35, 88.49, -54.41] },
+                { "at": [-40.29, 88.49, -53.95], "jump": true },
+                { "at": [-39.98, 89.65, -52.01] },
+                { "at": [-39.72, 89.65, -52.19], "jump": true, "standing": true },
+                { "at": [-40.83, 90.89, -51.97] },
+                { "at": [-42.18, 89.16, -53.72] },
+                { "at": [-42.15, 89.16, -64.97] },
+                { "at": [-46.15, 89.16, -65.33], "jump": true, "standing": true },
+                { "at": [-48.25, 90.89, -66.19] },
+                { "at": [-44.85, 90.89, -66.22] },
+                { "at": [-44.31, 90.89, -66.44], "jump": true },
+                { "at": [-39.96, 91.01, -68.29] },
+                { "at": [-39.87, 91.01, -68.62] },
+                { "at": [-39.74, 91.01, -68.57], "jump": true, "runUp": 0.06 },
+                { "at": [-36.95, 92.81, -67.01], "jump": true, "runUp": 0.06 },
+                { "at": [-37.44, 94.61, -65.46], "jump": true },
+                { "at": [-38.52, 95.38, -65.57] },
+                { "at": [-40.92, 96.67, -49.69] },
+                { "at": [-53.40, 97.94, -50.05] },
+                { "at": [-53.16, 98.13, -52.41] },
+                { "at": [-49.61, 102.32, -52.59], "jump": true, "standing": true },
+                { "at": [-49.62, 103.67, -51.57], "jump": true, "runUp": 0.07 },
+                { "at": [-49.25, 104.51, -54.83], "jump": true, "runUp": 0.02 },
+                { "at": [-49.30, 105.81, -56.50], "jump": true, "standing": true },
+                { "at": [-48.78, 107.60, -56.79] },
+                { "at": [-48.00, 107.60, -59.14] }
+            ]
+        }
+    },
+    "172": { "position": [506.11508, 58.843567, 790.02814] },
+    "179": { "position": [-325.8019, 94.82681, -755.7113] },
+    "181": { "position": [-312.05276, 59.25094, 507.4568] },
+    // Starts where the jump puzzle of #168 ends, on the roof of the Kugane tower. Recorded by Lumi on 22/12/2026, redone
+    // in the route editor on 23/12/2026: 14 points, a jump down onto the sloping roof, then a sprinting jump off its
+    // edge down to the statue. That jump carries 36.2y at most: taken 0.9y further back, it missed 2 times out of 5.
+    // 3 full trips out of 3 from #168 went through (23/12/2026 21:55-22:02).
+    "195": {
+        "comment": "Do the jump puzzle of #168 (Shiokaze Hostelry) first, then jump off the roof down to the statue (Lumi, 23/12/2026)",
+        "jumpPuzzle": {
+            "after": 168,
+            "author": "Lumi",
+            "checked": { "by": "Lumi", "date": "2026-12-23" },
+            "route": [
+                { "at": [-48.25, 107.60, -58.93] },
+                { "at": [-46.91, 107.60, -60.49], "jump": true },
+                { "at": [-44.60, 100.17, -63.12] },
+                { "at": [-42.36, 97.78, -63.97] },
+                { "at": [-42.05, 97.55, -63.98] },
+                { "at": [-41.72, 97.31, -63.99] },
+                { "at": [-41.42, 97.09, -64.00] },
+                { "at": [-41.10, 96.85, -64.01] },
+                { "at": [-40.77, 96.69, -64.01] },
+                { "at": [-40.45, 96.52, -64.01] },
+                { "at": [-40.15, 96.53, -64.00] },
+                { "at": [-39.84, 96.45, -64.00], "jump": true, "sprint": true },
+                { "at": [-4.37, 5.28, -64.55] },
+                { "at": [-4.37, 5.28, -64.08] }
+            ]
+        }
+    },
+    "201": { "position": [1.2207426, 33.522175, -474.66684] },
+    // Recorded by Lumi on 20/12/2026 (/tauto record 205, jog pace): one jump down from the upper walkway onto the
+    // glass roof, landing 0.3y from the vista point. vnavmesh has no walkable ground near the point.
+    "205": {
+        "comment": "On the glass roof of the Rotunda: jump down from the upper walkway (Lumi, 20/12/2026)",
+        "route": {
+            "author": "Lumi",
+            "checked": { "by": "Lumi", "date": "2026-12-24" },
+            "route": [
+                { "at": [-122.26, 18.68, -0.01] },
+                { "at": [-122.62, 18.68, -0.00], "jump": true },
+                { "at": [-128.98, 14.67, 0.09] }
+            ]
+        }
+    },
+    // Route made by Lumi on 27/12/2026: 3 jumps, 2 of them sprinting. 4 replays out of 4.
+    "206": {
+        "route": {
+            "author": "Lumi",
+            "checked": { "by": "Lumi", "date": "2026-12-27" },
+            "route": [
+                { "at": [-4.49, -3.95, 105.60] },
+                { "at": [-5.66, -3.95, 106.11], "jump": true },
+                { "at": [-9.88, -2.26, 108.27] },
+                { "at": [-18.62, 0.56, 108.46] },
+                { "at": [-19.09, 0.58, 108.05], "jump": true, "sprint": true },
+                { "at": [-23.72, 0.61, 103.86] },
+                { "at": [-29.24, 0.57, 99.61], "jump": true, "sprint": true },
+                { "at": [-35.07, 0.54, 96.45] },
+                { "at": [-38.18, 0.45, 94.75] }
+            ]
+        }
+    },
+    "209": { "position": [-192.23924, 35.58688, -77.07811] },
+    "210": { "position": [44.42447, -2.6557508, -128.63736] },
+    "212": { "position": [-10.925671, 48.05, -2.1686547], "comment": "On the chain: you can stand on it, but the jump is long" },
+    "227": { "position": [587.98975, -42.814953, -384.24127] },
+    "239": { "position": [-390.17166, 38.664627, 548.02734] },
+    "241": { "position": [-854.3621, -82.97393, 290.2913] },
+    "251": { "position": [34.487827, -16.146997, 228.52016] },
+    "254": { "position": [0.30054197, 2.5105362, -53.76743] },
+    // Recorded by Lumi on 26/12/2026 and reworked in the route editor the same day: 15 points, 6 jumps (4 after a short
+    // run-up, 2 running), up to the top of a lamp post. MappingTheRealm and vnavmesh find no way up. The game logged the
+    // vista on the first replay (21:25), then 3 full trips out of 3 with the current settings (21:31-21:32).
+    // Point 14 needs its run-up: 0.13 and less fell 4 times out of 4, 0.14 and 0.15 went through 3 times out of 3 but too
+    // close to that limit. With 0.20 it lands about 0.35y past the vista point, 0.49y from the edge of the zone.
+    "259": {
+        "jumpPuzzle": {
+            "author": "Lumi",
+            "checked": { "by": "Lumi", "date": "2026-12-26" },
+            "route": [
+                { "at": [-171.74, 36.03, 147.10] },
+                { "at": [-173.39, 36.00, 145.46] },
+                { "at": [-182.14, 36.00, 146.71] },
+                { "at": [-182.77, 36.00, 146.21], "jump": true, "runUp": 0.02 },
+                { "at": [-183.80, 37.67, 146.09], "jump": true, "runUp": 0.02 },
+                { "at": [-182.04, 39.59, 144.23] },
+                { "at": [-182.04, 39.65, 144.13], "jump": true },
+                { "at": [-184.73, 41.24, 146.55] },
+                { "at": [-185.15, 41.93, 147.22], "jump": true, "runUp": 0.05 },
+                { "at": [-183.62, 43.75, 148.28] },
+                { "at": [-179.55, 43.64, 152.29] },
+                { "at": [-177.61, 42.89, 152.24], "jump": true },
+                { "at": [-176.95, 42.01, 151.81] },
+                { "at": [-175.51, 42.01, 150.37], "jump": true, "runUp": 0.20 },
+                { "at": [-174.58, 43.10, 146.42] }
+            ]
+        }
+    },
+    // Route by Lumi, recorded on 23/12/2026 and reworked in the route editor until 24/12/2026: 76 points, 36 jumps
+    // (9 from standing still, 22 after a short run-up, the rest running). The replay checks the run-up once a frame: at
+    // 50 fps it jumps after about 0.01, 0.04, 0.07, 0.12, 0.19 or 0.25y, so a setting close to one of these values gives
+    // two different jumps (point 46 fell that way with 0.07). Keep the settings between them: 0.02, 0.05, 0.10, 0.15, 0.22.
+    // Jumps depend on each other: a shorter jump at point 40 lands too close to point 42, which then jumps without speed.
+    "263": {
+        "jumpPuzzle": {
+            "author": "Lumi",
+            "checked": { "by": "Lumi", "date": "2026-12-24" },
+            "route": [
+                { "at": [-92.43, 14.00, 149.50] },
+                { "at": [-93.66, 14.00, 148.60], "jump": true },
+                { "at": [-95.32, 15.47, 147.12] },
+                { "at": [-95.13, 15.47, 147.17], "jump": true, "standing": true },
+                { "at": [-94.37, 16.63, 146.29] },
+                { "at": [-93.80, 16.63, 145.76], "jump": true, "runUp": 0.05 },
+                { "at": [-94.46, 17.61, 144.11] },
+                { "at": [-94.46, 17.61, 144.11], "jump": true, "standing": true },
+                { "at": [-95.45, 18.48, 143.07] },
+                { "at": [-95.12, 18.48, 143.34], "jump": true, "runUp": 0.10 },
+                { "at": [-97.54, 20.22, 144.54] },
+                { "at": [-97.38, 20.22, 144.46] },
+                { "at": [-97.31, 20.22, 144.41], "jump": true, "runUp": 0.01 },
+                { "at": [-97.78, 21.90, 145.84] },
+                { "at": [-97.49, 21.90, 145.91], "jump": true, "runUp": 0.05 },
+                { "at": [-98.31, 22.94, 148.31] },
+                { "at": [-98.44, 22.94, 148.43], "jump": true, "runUp": 0.02 },
+                { "at": [-101.08, 17.92, 150.61] },
+                { "at": [-101.95, 17.95, 151.11], "jump": true, "runUp": 0.05 },
+                { "at": [-104.49, 19.41, 151.51] },
+                { "at": [-105.30, 19.63, 150.75] },
+                { "at": [-108.72, 19.62, 154.41] },
+                { "at": [-108.09, 19.41, 155.02], "jump": true },
+                { "at": [-107.46, 21.16, 157.90] },
+                { "at": [-107.24, 21.24, 158.19], "jump": true, "runUp": 0.10 },
+                { "at": [-108.81, 21.99, 159.47] },
+                { "at": [-108.89, 21.99, 159.56], "jump": true, "standing": true },
+                { "at": [-109.43, 23.78, 160.24] },
+                { "at": [-109.43, 23.78, 160.25], "jump": true, "standing": true },
+                { "at": [-109.90, 25.49, 159.97] },
+                { "at": [-109.92, 25.49, 160.07], "jump": true, "runUp": 0.13 },
+                { "at": [-110.13, 26.95, 163.29], "jump": true, "runUp": 0.10 },
+                { "at": [-109.06, 28.25, 165.79] },
+                { "at": [-108.63, 28.26, 166.28], "jump": true, "standing": true },
+                { "at": [-107.97, 29.64, 166.91] },
+                { "at": [-107.98, 29.64, 166.90], "jump": true, "runUp": 0.01 },
+                { "at": [-109.08, 30.83, 165.80], "jump": true, "runUp": 0.06 },
+                { "at": [-111.48, 30.83, 163.41], "jump": true, "runUp": 0.05 },
+                { "at": [-109.89, 31.82, 161.16] },
+                { "at": [-109.71, 31.82, 161.15], "jump": true, "standing": true },
+                { "at": [-110.21, 33.43, 159.97] },
+                { "at": [-110.23, 33.43, 159.85], "jump": true },
+                { "at": [-108.78, 34.81, 156.40] },
+                { "at": [-108.60, 34.81, 156.20], "jump": true, "runUp": 0.22 },
+                { "at": [-106.11, 36.46, 153.38] },
+                { "at": [-105.87, 36.46, 153.63], "jump": true, "runUp": 0.05 },
+                { "at": [-103.67, 34.81, 150.88] },
+                { "at": [-103.26, 34.81, 150.87], "jump": true, "runUp": 0.05 },
+                { "at": [-100.67, 36.54, 149.52] },
+                { "at": [-100.61, 36.54, 149.69], "jump": true, "runUp": 0.10 },
+                { "at": [-97.07, 37.08, 147.79] },
+                { "at": [-92.72, 37.08, 144.86] },
+                { "at": [-90.89, 37.08, 146.77] },
+                { "at": [-89.55, 37.08, 145.59], "jump": true, "runUp": 0.05 },
+                { "at": [-87.95, 38.16, 144.81], "jump": true, "runUp": 0.01 },
+                { "at": [-87.19, 39.10, 144.42] },
+                { "at": [-86.19, 39.10, 143.72], "jump": true, "standing": true },
+                { "at": [-87.60, 40.17, 143.51], "jump": true, "runUp": 0.01 },
+                { "at": [-89.55, 41.10, 143.07] },
+                { "at": [-91.39, 41.10, 142.76] },
+                { "at": [-91.64, 41.10, 142.87], "jump": true },
+                { "at": [-95.98, 40.34, 144.96] },
+                { "at": [-97.02, 40.34, 146.22], "jump": true, "runUp": 0.01 },
+                { "at": [-98.01, 41.90, 147.52] },
+                { "at": [-97.46, 41.90, 149.04], "jump": true, "runUp": 0.01 },
+                { "at": [-98.04, 42.91, 149.27] },
+                { "at": [-97.87, 42.91, 149.44], "jump": true, "standing": true },
+                { "at": [-97.90, 44.21, 147.96] },
+                { "at": [-97.92, 44.21, 147.99], "jump": true, "standing": true },
+                { "at": [-98.60, 45.20, 149.24], "jump": true, "runUp": 0.05 },
+                { "at": [-100.43, 46.33, 147.37] },
+                { "at": [-100.50, 46.33, 147.20], "jump": true },
+                { "at": [-102.67, 46.40, 143.49] },
+                { "at": [-110.04, 49.40, 129.83] },
+                { "at": [-118.85, 49.47, 113.52] },
+                { "at": [-128.16, 49.47, 96.25] }
+            ]
+        }
+    },
+    "265": { "comment": "Inside, where you cannot fly" },
+    "270": { "position": [53.078583, 117.62871, -91.06518] },
+    // Route by Lumi, recorded and reworked in the route editor on 25-26/12/2026: 143 points, 73 jumps (11 from standing still,
+    // 54 after a short run-up, the rest running). 3 full trips out of 3 on 26/12/2026 (00:22-00:28, 1:42 of jumps each).
+    // Longest jumps: point 76 (4.25y, 1.5y up: full speed, right at the edge) and point 99 (4.98y).
+    // Point 99 stops for a run-up: jumped while running, a short landing of point 97 sent it sideways (1 fall).
+    "300": {
+        "jumpPuzzle": {
+            "author": "Lumi",
+            "checked": { "by": "Lumi", "date": "2026-12-26" },
+            "route": [
+                { "at": [270.25, 42.44, -376.05] },
+                { "at": [270.24, 42.44, -376.05], "jump": true, "standing": true },
+                { "at": [269.36, 43.45, -376.68] },
+                { "at": [269.36, 43.45, -376.69], "jump": true, "standing": true },
+                { "at": [268.65, 45.00, -377.16] },
+                { "at": [267.43, 45.00, -377.70], "jump": true, "standing": true },
+                { "at": [267.25, 46.71, -378.26] },
+                { "at": [267.27, 46.71, -378.59], "jump": true, "runUp": 0.10 },
+                { "at": [267.00, 48.44, -381.28] },
+                { "at": [267.27, 48.44, -381.56], "jump": true, "runUp": 0.06 },
+                { "at": [266.82, 49.48, -378.51], "jump": true, "runUp": 0.05 },
+                { "at": [266.08, 51.00, -380.78] },
+                { "at": [266.07, 51.00, -380.79], "jump": true, "standing": true },
+                { "at": [266.57, 51.66, -381.70] },
+                { "at": [267.05, 51.66, -381.42], "jump": true, "runUp": 0.15 },
+                { "at": [266.88, 53.37, -378.86], "jump": true, "runUp": 0.01 },
+                { "at": [265.81, 54.30, -379.19] },
+                { "at": [265.81, 54.30, -379.21], "jump": true, "standing": true },
+                { "at": [264.68, 55.50, -379.70] },
+                { "at": [264.78, 55.50, -379.47], "jump": true, "runUp": 0.15 },
+                { "at": [264.65, 57.10, -382.48] },
+                { "at": [264.70, 57.10, -382.03], "jump": true, "runUp": 0.06 },
+                { "at": [264.60, 58.80, -379.46] },
+                { "at": [264.72, 58.80, -379.65], "jump": true },
+                { "at": [265.93, 59.73, -382.92] },
+                { "at": [266.43, 59.73, -385.09], "jump": true, "runUp": 0.01 },
+                { "at": [267.19, 61.00, -386.74], "jump": true, "runUp": 0.05 },
+                { "at": [266.47, 62.50, -388.95] },
+                { "at": [266.89, 62.50, -389.08], "jump": true, "runUp": 0.22 },
+                { "at": [265.96, 63.85, -393.00] },
+                { "at": [265.93, 63.85, -395.17], "jump": true },
+                { "at": [265.12, 65.43, -397.83] },
+                { "at": [266.28, 65.43, -397.95], "jump": true },
+                { "at": [264.99, 67.21, -400.52] },
+                { "at": [265.08, 67.21, -401.02], "jump": true, "runUp": 0.10 },
+                { "at": [261.43, 67.18, -401.02] },
+                { "at": [261.40, 67.18, -401.52] },
+                { "at": [261.06, 67.18, -401.54], "jump": true },
+                { "at": [257.62, 68.39, -401.30] },
+                { "at": [257.62, 68.39, -400.94], "jump": true, "standing": true },
+                { "at": [257.60, 69.47, -399.31] },
+                { "at": [263.48, 69.47, -399.18] },
+                { "at": [263.31, 69.47, -392.52], "jump": true, "standing": true },
+                { "at": [262.32, 70.94, -392.46] },
+                { "at": [262.60, 70.94, -385.94], "jump": true, "standing": true },
+                { "at": [262.55, 72.47, -384.83] },
+                { "at": [262.75, 72.47, -384.82], "jump": true, "runUp": 0.02 },
+                { "at": [262.59, 74.01, -382.67] },
+                { "at": [262.77, 74.01, -382.42], "jump": true, "runUp": 0.02 },
+                { "at": [262.61, 75.60, -384.51] },
+                { "at": [262.74, 75.60, -384.69], "jump": true, "runUp": 0.11 },
+                { "at": [262.78, 77.19, -382.49], "jump": true, "runUp": 0.05 },
+                { "at": [262.72, 78.77, -384.45] },
+                { "at": [262.79, 78.77, -385.38], "jump": true },
+                { "at": [263.08, 80.50, -389.14], "jump": true, "runUp": 0.02 },
+                { "at": [261.42, 82.26, -388.97] },
+                { "at": [261.17, 82.26, -389.37], "jump": true, "runUp": 0.03 },
+                { "at": [261.24, 83.76, -391.57] },
+                { "at": [261.24, 83.76, -391.58], "jump": true, "runUp": 0.02 },
+                { "at": [261.33, 85.26, -389.22] },
+                { "at": [261.33, 85.26, -389.40], "jump": true },
+                { "at": [261.32, 86.72, -391.71] },
+                { "at": [262.24, 86.72, -391.79], "jump": true, "runUp": 0.05 },
+                { "at": [263.25, 88.26, -389.33] },
+                { "at": [263.30, 88.26, -389.18], "jump": true, "runUp": 0.10 },
+                { "at": [262.91, 89.63, -392.25] },
+                { "at": [261.82, 89.63, -393.90], "jump": true, "runUp": 0.01 },
+                { "at": [261.87, 91.18, -394.95] },
+                { "at": [262.10, 91.18, -395.13], "jump": true, "runUp": 0.01 },
+                { "at": [262.22, 92.68, -393.06] },
+                { "at": [262.22, 92.68, -393.07], "jump": true, "runUp": 0.02 },
+                { "at": [262.77, 94.18, -394.99] },
+                { "at": [263.25, 94.18, -395.23], "jump": true, "runUp": 0.05 },
+                { "at": [261.97, 95.68, -393.11], "jump": true, "runUp": 0.01 },
+                { "at": [262.84, 97.18, -395.03] },
+                { "at": [263.28, 97.18, -394.80], "jump": true, "runUp": 0.22 },
+                { "at": [263.29, 98.68, -390.55] },
+                { "at": [263.31, 98.68, -389.38], "jump": true, "runUp": 0.02 },
+                { "at": [260.91, 98.89, -389.38] },
+                { "at": [260.87, 98.89, -388.69], "jump": true, "runUp": 0.02 },
+                { "at": [260.90, 100.44, -386.61] },
+                { "at": [261.40, 100.44, -386.04], "jump": true },
+                { "at": [260.88, 102.03, -383.75] },
+                { "at": [261.18, 102.03, -383.51], "jump": true, "runUp": 0.15 },
+                { "at": [261.42, 103.53, -386.40] },
+                { "at": [261.81, 103.53, -386.44], "jump": true, "runUp": 0.05 },
+                { "at": [260.90, 105.03, -383.86] },
+                { "at": [261.13, 105.03, -383.65], "jump": true, "runUp": 0.05 },
+                { "at": [261.08, 106.53, -386.28] },
+                { "at": [261.44, 106.53, -386.27], "jump": true, "runUp": 0.02 },
+                { "at": [261.82, 107.94, -388.57] },
+                { "at": [261.77, 107.94, -388.49], "jump": true, "runUp": 0.10 },
+                { "at": [260.99, 109.53, -386.03] },
+                { "at": [261.52, 109.53, -386.21], "jump": true, "runUp": 0.15 },
+                { "at": [260.99, 111.03, -383.61], "jump": true, "runUp": 0.15 },
+                { "at": [261.10, 112.53, -386.39] },
+                { "at": [261.18, 112.53, -386.11], "jump": true, "runUp": 0.03 },
+                { "at": [260.94, 114.03, -384.19] },
+                { "at": [261.23, 114.03, -383.90], "jump": true, "runUp": 0.22 },
+                { "at": [261.15, 114.68, -389.00], "jump": true, "runUp": 0.06 },
+                { "at": [259.34, 115.65, -386.47] },
+                { "at": [259.35, 115.65, -384.83], "jump": true, "runUp": 0.05 },
+                { "at": [260.83, 116.85, -382.63] },
+                { "at": [260.67, 116.85, -382.66], "jump": true, "runUp": 0.02 },
+                { "at": [259.89, 118.62, -382.06] },
+                { "at": [260.15, 118.62, -381.74], "jump": true, "runUp": 0.01 },
+                { "at": [260.93, 120.39, -382.41] },
+                { "at": [261.27, 120.39, -382.33], "jump": true, "runUp": 0.05 },
+                { "at": [259.83, 122.16, -381.92] },
+                { "at": [259.84, 122.16, -381.93], "jump": true, "standing": true },
+                { "at": [260.14, 123.93, -382.78] },
+                { "at": [260.78, 123.93, -382.74], "jump": true, "runUp": 0.05 },
+                { "at": [260.40, 124.56, -386.02], "jump": true, "runUp": 0.06 },
+                { "at": [260.52, 125.41, -387.84] },
+                { "at": [260.35, 125.41, -388.22], "jump": true },
+                { "at": [259.37, 126.43, -386.27] },
+                { "at": [259.17, 126.43, -386.23], "jump": true, "runUp": 0.02 },
+                { "at": [258.98, 127.94, -385.46] },
+                { "at": [259.20, 127.94, -385.34], "jump": true, "runUp": 0.05 },
+                { "at": [259.03, 129.44, -387.93] },
+                { "at": [259.47, 129.44, -388.00], "jump": true, "runUp": 0.05 },
+                { "at": [259.11, 130.94, -385.63] },
+                { "at": [259.52, 130.94, -385.47], "jump": true, "runUp": 0.05 },
+                { "at": [259.41, 132.44, -388.06] },
+                { "at": [259.78, 132.44, -388.05], "jump": true, "runUp": 0.10 },
+                { "at": [259.71, 133.94, -385.54] },
+                { "at": [260.09, 133.94, -385.56], "jump": true, "runUp": 0.15 },
+                { "at": [260.66, 135.44, -387.95] },
+                { "at": [261.10, 135.44, -387.83], "jump": true, "runUp": 0.05 },
+                { "at": [261.13, 136.94, -385.46] },
+                { "at": [261.38, 136.94, -385.46], "jump": true, "runUp": 0.22 },
+                { "at": [260.98, 138.44, -388.62] },
+                { "at": [260.97, 138.44, -388.63], "jump": true, "standing": true },
+                { "at": [260.25, 139.62, -389.65] },
+                { "at": [260.38, 139.62, -389.69], "jump": true, "standing": true },
+                { "at": [259.22, 141.31, -389.38] },
+                { "at": [259.09, 141.31, -388.42], "jump": true, "runUp": 0.05 },
+                { "at": [259.04, 143.02, -386.47] },
+                { "at": [259.26, 143.02, -386.39], "jump": true, "runUp": 0.10 },
+                { "at": [257.74, 144.21, -388.17] },
+                { "at": [256.22, 144.21, -388.53] },
+                { "at": [256.09, 143.84, -388.56] },
+                { "at": [253.43, 143.84, -389.17] }
+            ]
+        }
+    }
+  }
+}

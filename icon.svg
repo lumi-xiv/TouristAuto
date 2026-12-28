@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>TouristAuto</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2a6b"/>
+      <stop offset="0.26" stop-color="#8a3f8f"/>
+      <stop offset="0.45" stop-color="#f4735e"/>
+      <stop offset="0.62" stop-color="#ffc561"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffbe0"/>
+      <stop offset="1" stop-color="#ffd84d"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0.35" stop-color="#ffd98a" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ff9d6b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9a8"/>
+      <stop offset="0.5" stop-color="#e2a83c"/>
+      <stop offset="1" stop-color="#b8741f"/>
+    </linearGradient>
+    <clipPath id="view"><circle cx="256" cy="256" r="222"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#view)">
+    <rect width="512" height="512" fill="url(#sky)"/>
+    <!-- sun behind the peaks -->
+    <circle cx="268" cy="236" r="180" fill="url(#glow)"/>
+    <circle cx="268" cy="236" r="80" fill="url(#sun)"/>
+    <!-- far range -->
+    <path d="M0 318 L66 262 L128 316 L206 286 L262 304 L322 280 L392 306 L452 246 L512 300 V512 H0 Z" fill="#b04c80"/>
+    <!-- main peaks -->
+    <path d="M0 400 L60 352 L158 212 L262 372 L306 322 L372 236 L512 408 V512 H0 Z" fill="#4b2c73"/>
+    <path d="M158 212 L200 277 L180 268 L162 290 L142 264 L118 270 Z" fill="#fff3e2"/>
+    <path d="M372 236 L408 280 L390 276 L374 294 L356 272 L340 278 Z" fill="#fff3e2"/>
+    <!-- near hills -->
+    <path d="M0 404 Q110 352 236 402 T512 380 V512 H0 Z" fill="#251a4d"/>
+  </g>
+
+  <circle cx="256" cy="256" r="229" fill="none" stroke="#1b1438" stroke-width="30"/>
+  <circle cx="256" cy="256" r="229" fill="none" stroke="url(#frame)" stroke-width="18"/>
+
+  <!-- the point to reach, on the left peak -->
+  <path d="M158 92 Q166 142 206 150 Q166 158 158 208 Q150 158 110 150 Q150 142 158 92 Z" fill="#8ff0ff" stroke="#1b1438" stroke-width="7" stroke-linejoin="round"/>
+</svg>
