@@ -23,6 +23,9 @@ public sealed class TourRunner : IDisposable
 
     private Dictionary<int, Vista> _vistas = [];
     private bool _waitingNavigator;
+
+    /// <summary>The trip that starts now is the tour's own.</summary>
+    private bool _starting;
     private DateTime _nextAt;
     private IReadOnlyList<TourResult> _lastResults = [];
 
@@ -35,6 +38,7 @@ public sealed class TourRunner : IDisposable
         _report = report;
         _chat = chat;
         _navigator.Finished += OnFinished;
+        _navigator.TripStarting += OnTripStarting;
         _framework.Update += OnUpdate;
     }
 
@@ -57,6 +61,7 @@ public sealed class TourRunner : IDisposable
     {
         _framework.Update -= OnUpdate;
         _navigator.Finished -= OnFinished;
+        _navigator.TripStarting -= OnTripStarting;
     }
 
     /// <param name="puzzleRun">"Run all" of the jump puzzles: logged vistas are replayed, a puzzle that starts from one
@@ -146,6 +151,7 @@ public sealed class TourRunner : IDisposable
         }
 
         _waitingNavigator = true;
+        _starting = true;
         try
         {
             _navigator.Go(vista);
@@ -156,6 +162,20 @@ public sealed class TourRunner : IDisposable
             _report.Add(ReportLevel.Error, "Tour", $"#{vista.Number:000}: exception when starting the trip: {e}", DateTimeOffset.Now);
             Record(queue, index, TourOutcome.Failed, $"could not start the trip ({e.Message})");
             _nextAt = DateTime.UtcNow + PauseBetweenVistas;
+        }
+        finally
+        {
+            _starting = false;
+        }
+    }
+
+    /// <summary>The player starts a trip between two vistas of the tour: the tour ends, it must not replace that trip.
+    /// During a trip of the tour, the navigator reports it as Stopped, which ends the tour in <see cref="OnFinished"/>.</summary>
+    private void OnTripStarting()
+    {
+        if (IsRunning && !_starting && !_waitingNavigator)
+        {
+            Finish("another trip was started");
         }
     }
 

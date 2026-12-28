@@ -162,6 +162,17 @@ public sealed class RouteEditorWindow : ShowableWindow
         DrawSelected(name, locked);
     }
 
+    /// <summary>A route may just have been recorded: shows it if it is the one open here. Unsaved changes stay (Save then refuses).</summary>
+    public void Refresh()
+    {
+        if (IsOpen && _name is { } name && !Dirty && !_store.IsCurrent(name, _territory, _loaded!))
+        {
+            _history.Clear();
+            Load();
+            Say("New recording loaded.", error: false);
+        }
+    }
+
     /// <summary>Reads the route from the store. The undo history is kept: Save, Discard and Back to built-in can be undone.</summary>
     private void Load()
     {
@@ -580,16 +591,20 @@ public sealed class RouteEditorWindow : ShowableWindow
 
     private void Save(string name)
     {
+        if (!_store.IsCurrent(name, _territory, _loaded!))
+        {
+            Say("Not saved: this route was recorded or changed since you opened it. \"Discard changes\" loads the new one "
+                + "(\"Undo\" then brings your changes back).", error: true);
+            _log.Warning($"{name}: route not saved from the editor, it changed on the disk since it was opened");
+            return;
+        }
+
         var previous = _loaded?.Route;
         var previousSource = _loaded?.Source;
-        try
+        if (_store.TrySave(RouteCredit.AfterEdit(previous, name, _territory, _points, _author(), DateTimeOffset.UtcNow)) is { } problem)
         {
-            _store.Save(RouteCredit.AfterEdit(previous, name, _territory, _points, _author(), DateTimeOffset.UtcNow));
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-        {
-            Say($"Not saved: {e.Message}", error: true);
-            _log.Warning($"{name}: route not saved from the editor, {e.Message}");
+            Say($"Not saved: {problem}", error: true);
+            _log.Warning($"{name}: route not saved from the editor, {problem}");
             return;
         }
 
@@ -606,15 +621,19 @@ public sealed class RouteEditorWindow : ShowableWindow
 
     private void MarkChecked(string name, string checker)
     {
-        var route = RouteCredit.MarkChecked(_loaded!.Route!, checker, DateTimeOffset.Now);
-        try
+        if (!_store.IsCurrent(name, _territory, _loaded!))
         {
-            _store.Save(route);
+            Load();
+            Say("Not marked: this route was recorded or changed since you opened it. The new one is loaded: replay it first.", error: true);
+            _log.Warning($"{name}: not marked as checked, the route changed on the disk since it was opened");
+            return;
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+
+        var route = RouteCredit.MarkChecked(_loaded!.Route!, checker, DateTimeOffset.Now);
+        if (_store.TrySave(route) is { } problem)
         {
-            Say($"Check not saved: {e.Message}", error: true);
-            _log.Warning($"{name}: check not saved, {e.Message}");
+            Say($"Check not saved: {problem}", error: true);
+            _log.Warning($"{name}: check not saved, {problem}");
             return;
         }
 

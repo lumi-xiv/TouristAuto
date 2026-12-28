@@ -1,10 +1,5 @@
-using System;
-using System.Collections.Generic;
-using System.Globalization;
 using System.IO;
-using System.Linq;
 using System.Numerics;
-using System.Text;
 using Dalamud.Plugin;
 using Dalamud.Plugin.Services;
 using TouristAuto.Domain;
@@ -18,41 +13,25 @@ namespace TouristAuto.Game;
 /// </summary>
 public sealed class UserPositions
 {
-    private readonly string _path;
+    private readonly PositionStore _store;
     private readonly IPluginLog _log;
-    private readonly Dictionary<int, Vector3> _positions = [];
 
     public UserPositions(IDalamudPluginInterface pi, IPluginLog log)
     {
         _log = log;
-        _path = Path.Combine(pi.ConfigDirectory.FullName, "positions.json");
-
-        if (!File.Exists(_path))
+        _store = new PositionStore(Path.Combine(pi.ConfigDirectory.FullName, "positions.json"));
+        if (Problem is { } problem)
         {
-            return;
-        }
-
-        try
-        {
-            foreach (var (number, entry) in VistaOverrides.Parse(File.ReadAllText(_path)))
-            {
-                if (entry.Position is { } p)
-                {
-                    _positions[number] = p;
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            // Keep the broken file for inspection instead of overwriting it with an empty one.
-            log.Error(e, $"{_path} is invalid, saved positions ignored");
-            File.Move(_path, _path + ".invalid-" + DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture), overwrite: true);
+            log.Error($"Saved positions not used: {problem}");
         }
     }
 
-    public int Count => _positions.Count;
+    /// <summary>Why the saved positions could not be used when the plugin started, or null.</summary>
+    public string? Problem => _store.Problem;
 
-    public Vector3? Get(Vista vista) => _positions.TryGetValue(vista.Number, out var p) ? p : null;
+    public int Count => _store.Count;
+
+    public Vector3? Get(Vista vista) => _store.Get(vista.Number);
 
     /// <summary>Where the emote is played: the position saved by the player, else the corrected one, when it is in the zone
     /// of the vista; else the vista point.</summary>
@@ -63,45 +42,34 @@ public sealed class UserPositions
 
     private VistaAim AimFor(Vista vista) => VistaAim.For(vista.Zone, vista.LevelPosition, vista.CorrectedPosition, Get(vista));
 
-    public void Set(Vista vista, Vector3 position)
+    /// <returns>Why the position was not saved, or null.</returns>
+    public string? Set(Vista vista, Vector3 position)
     {
-        _positions[vista.Number] = position;
-        Save();
-        _log.Info($"#{vista.Number:000}: position saved {position}");
+        var problem = _store.Set(vista.Number, position);
+        Log(vista, problem, $"position saved {position}");
+        return problem;
     }
 
-    public void Clear(Vista vista)
+    /// <returns>Why the change was not saved, or null.</returns>
+    public string? Clear(Vista vista)
     {
-        if (_positions.Remove(vista.Number))
-        {
-            Save();
-        }
+        var problem = _store.Remove(vista.Number);
+        Log(vista, problem, "saved position forgotten");
+        return problem;
     }
 
     /// <summary>JSON entries ready to paste into Data/vistas.jsonc.</summary>
-    public string Export()
-    {
-        var sb = new StringBuilder();
-        sb.AppendLine("{");
-        sb.AppendLine("  \"vistas\": {");
-        var lines = _positions.OrderBy(p => p.Key).Select(p => string.Create(CultureInfo.InvariantCulture,
-            $"    \"{p.Key}\": {{ \"position\": [{p.Value.X:0.###}, {p.Value.Y:0.###}, {p.Value.Z:0.###}] }}"));
-        sb.AppendLine(string.Join("," + Environment.NewLine, lines));
-        sb.AppendLine("  }");
-        sb.Append('}');
-        return sb.ToString();
-    }
+    public string Export() => _store.Export();
 
-    private void Save()
+    private void Log(Vista vista, string? problem, string done)
     {
-        try
+        if (problem is null)
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
-            File.WriteAllText(_path, Export());
+            _log.Info($"#{vista.Number:000}: {done}");
         }
-        catch (Exception e)
+        else
         {
-            _log.Error(e, $"Could not save {_path}");
+            _log.Error($"#{vista.Number:000}: position not saved, {problem}");
         }
     }
 }

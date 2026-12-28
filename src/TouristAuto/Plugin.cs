@@ -26,6 +26,9 @@ public sealed class Plugin : IDalamudPlugin
     private readonly IClientState _clientState;
     private readonly IPluginLog _log;
     private readonly PluginConfig _config;
+
+    /// <summary>The settings file could not be read nor copied aside: it is not written, to lose nothing.</summary>
+    private readonly bool _keepConfigFile;
     private readonly VistaCatalog _catalog;
     private readonly VfxService _vfx;
     private readonly MarkerService _markers;
@@ -73,7 +76,7 @@ public sealed class Plugin : IDalamudPlugin
         _chat = chat;
         _clientState = clientState;
         _log = log;
-        _config = LoadConfig(pi, log);
+        _config = LoadConfig(pi, log, out var configProblem, out _keepConfigFile);
 
         _catalog = new VistaCatalog(data, log);
         var simulation = new SimulationSet(_config.SimulatedVistas, SaveConfig);
@@ -91,6 +94,21 @@ public sealed class Plugin : IDalamudPlugin
         foreach (var anomaly in _catalog.Anomalies)
         {
             _report.Add(ReportLevel.Warning, "Catalog", anomaly, DateTimeOffset.Now);
+        }
+
+        if (configProblem is not null)
+        {
+            Warn("Settings", configProblem);
+        }
+
+        if (positions.Problem is { } positionsProblem)
+        {
+            Warn("Positions", $"Your saved positions are not used: {positionsProblem}.");
+        }
+
+        if (!_vfx.IsAvailable)
+        {
+            _report.Add(ReportLevel.Warning, "Markers", "The game's marker functions were not found (game update?): no markers on the ARR vistas.", DateTimeOffset.Now);
         }
 
         var walkable = new WalkableFinder(vnav, log);
@@ -197,20 +215,40 @@ public sealed class Plugin : IDalamudPlugin
         SaveConfig();
     }
 
-    private static PluginConfig LoadConfig(IDalamudPluginInterface pi, IPluginLog log)
+    private static PluginConfig LoadConfig(IDalamudPluginInterface pi, IPluginLog log, out string? problem, out bool keepFile)
     {
+        problem = null;
+        keepFile = false;
         try
         {
             return pi.GetPluginConfig() as PluginConfig ?? new PluginConfig();
         }
         catch (Exception e)
         {
-            log.Error(e, "Configuration could not be loaded, using defaults");
+            keepFile = !FileAside.Copy(pi.ConfigFile.FullName, DateTime.Now, out var copy);
+            problem = "Your settings could not be read, the default ones are used. "
+                      + (keepFile ? "The file is left as it is: changes made now are not kept. Restart the plugin to try again."
+                          : copy is null ? "There was no file to keep."
+                          : $"The old file is kept as {Path.GetFileName(copy)}.");
+            log.Error(e, problem);
             return new PluginConfig();
         }
     }
 
-    private void SaveConfig() => _pi.SavePluginConfig(_config);
+    private void SaveConfig()
+    {
+        if (!_keepConfigFile)
+        {
+            _pi.SavePluginConfig(_config);
+        }
+    }
+
+    /// <summary>A problem met at startup: in the report window and in the chat.</summary>
+    private void Warn(string source, string message)
+    {
+        _report.Add(ReportLevel.Error, source, message, DateTimeOffset.Now);
+        _chat.PrintError(message, "TouristAuto");
+    }
 
     private void OnCommand(string command, string arguments)
     {
@@ -307,12 +345,20 @@ public sealed class Plugin : IDalamudPlugin
                 _overlay.Show(name, territory, () => saved.Points);
             }
 
+            _editor.Refresh();
             return;
         }
 
         if (_recording.IsRecording)
         {
             _chat.PrintError("Already recording: type /tauto record stop first.", "TouristAuto");
+            return;
+        }
+
+        if ((HostBusy() ?? (_bench.IsRunning ? "a route replay is running" : null)) is { } busy)
+        {
+            _chat.PrintError($"Cannot record now: {busy}, it would be recorded too.", "TouristAuto");
+            _log.Info($"recording refused: {busy}");
             return;
         }
 
@@ -443,6 +489,10 @@ public sealed class Plugin : IDalamudPlugin
         {
             _chat.Print($"#{gate.First + 1:000}-#{gate.Last + 1:000}: quest {gate.QuestId} \"{gate.QuestName}\"", "TouristAuto");
         }
+
+        var state = $"State of the sightseeing log in the game: {PlayerProgress.LogState()} (2 once #021-#080 are open).";
+        _chat.Print(state, "TouristAuto");
+        _log.Info(state);
 
         if (_catalog.Anomalies.Count == 0)
         {

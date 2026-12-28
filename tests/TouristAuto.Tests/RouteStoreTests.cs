@@ -172,4 +172,35 @@ public sealed class RouteStoreTests : IDisposable
     {
         Assert.Throws<ArgumentException>(() => Store().PathOf(name));
     }
+
+    [Fact]
+    public void A_route_saved_since_it_was_read_is_noticed()
+    {
+        var store = Store();
+        var builtIn = store.Get("vista-035", 180);
+        Assert.True(store.IsCurrent("vista-035", 180, builtIn));
+
+        store.Save(Make("vista-035", 180, 50));
+        Assert.False(store.IsCurrent("vista-035", 180, builtIn));
+
+        var local = store.Get("vista-035", 180);
+        Assert.True(store.IsCurrent("vista-035", 180, local));
+        store.Save(Make("vista-035", 180, 60));
+        Assert.False(store.IsCurrent("vista-035", 180, local));
+    }
+
+    [Fact]
+    public void A_route_that_cannot_be_written_is_told_and_can_be_tried_again()
+    {
+        var store = Store();
+        store.Save(Make("vista-035", 180, 50));
+        using (new FileStream(store.PathOf("vista-035"), FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            Assert.NotNull(store.TrySave(Make("vista-035", 180, 60)));
+        }
+
+        Assert.Equal(50, store.Get("vista-035", 180).Route!.Points[0].At.X);
+        Assert.Null(store.TrySave(Make("vista-035", 180, 60)));
+        Assert.Equal(60, store.Get("vista-035", 180).Route!.Points[0].At.X);
+    }
 }

@@ -387,14 +387,19 @@ public sealed class MainWindow : Window
         }
 
         ImGui.SameLine();
-        if (ImGuiComponents.IconButton(FontAwesomeIcon.MapPin))
+        using (ImRaii.Disabled(_recording.IsRecording))
         {
-            _navigator.Go(vista);
+            if (ImGuiComponents.IconButton(FontAwesomeIcon.MapPin))
+            {
+                _navigator.Go(vista);
+            }
         }
 
-        if (ImGui.IsItemHovered())
+        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
         {
-            ImGui.SetTooltip("Do this vista: MappingTheRealm does the trip, then the recorded route if there is one, and the emote.\n"
+            ImGui.SetTooltip(_recording.IsRecording
+                ? "A route is being recorded: stop it first, or the trip would be recorded too."
+                : "Do this vista: MappingTheRealm does the trip, then the recorded route if there is one, and the emote.\n"
                              + "If MappingTheRealm fails, the trip goes on with vnavmesh.\n"
                              + "On a vista you already logged, this is a replay (the game does not log it twice).");
         }
@@ -426,7 +431,7 @@ public sealed class MainWindow : Window
             ImGui.SameLine();
             if (ImGuiComponents.IconButton(FontAwesomeIcon.Save))
             {
-                _positions.Set(vista, player.Position);
+                Tell(vista, _positions.Set(vista, player.Position));
             }
 
             if (ImGui.IsItemHovered())
@@ -446,7 +451,7 @@ public sealed class MainWindow : Window
             ImGui.SameLine();
             if (ImGuiComponents.IconButton(FontAwesomeIcon.Undo))
             {
-                _positions.Clear(vista);
+                Tell(vista, _positions.Clear(vista));
             }
 
             if (ImGui.IsItemHovered())
@@ -464,6 +469,15 @@ public sealed class MainWindow : Window
         if (ImGui.IsItemHovered())
         {
             ImGui.SetTooltip("Stop the trip (for when it gets stuck)");
+        }
+    }
+
+    private void Tell(Vista vista, string? problem)
+    {
+        if (problem is not null)
+        {
+            _report.Add(ReportLevel.Error, "Positions", $"#{vista.Number:000}: not saved, {problem}", DateTimeOffset.Now);
+            _reportWindow.Show();
         }
     }
 

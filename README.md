@@ -5,8 +5,7 @@ A Dalamud plugin for Final Fantasy XIV that helps you complete the sightseeing l
 > [!WARNING]
 > TouristAuto can move your character on its own. Square Enix forbids third-party tools, and automation can get your account suspended or banned. Use it at your own risk, and stay in front of the game while it runs.
 
-> [!NOTE]
-> Not released yet. There is nothing to install from this page for now.
+**Not released yet:** there is nothing to install from this page for now.
 
 ## What it does
 

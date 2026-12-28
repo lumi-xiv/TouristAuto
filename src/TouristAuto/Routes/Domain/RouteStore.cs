@@ -55,6 +55,29 @@ public sealed partial class RouteStore(string directory, Func<string, Route?> bu
         return new RouteLookup(fallback, fallbackSource, $"{Path.GetFileName(path)} cannot be used ({problem}): {instead}.");
     }
 
+    /// <summary>The route read earlier (<paramref name="known"/>) is still the one <see cref="Get"/> gives: it was not
+    /// recorded again or changed since.</summary>
+    public bool IsCurrent(string name, uint territory, RouteLookup known)
+    {
+        var now = Get(name, territory);
+        return now.Source == known.Source
+               && (now.Route is null ? null : RouteFile.Serialize(now.Route)) == (known.Route is null ? null : RouteFile.Serialize(known.Route));
+    }
+
+    /// <summary><see cref="Save"/>, or the reason why the disk refused.</summary>
+    public string? TrySave(Route route)
+    {
+        try
+        {
+            Save(route);
+            return null;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return e.Message;
+        }
+    }
+
     public void Save(Route route)
     {
         var path = PathOf(route.Name);

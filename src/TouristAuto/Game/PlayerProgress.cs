@@ -1,5 +1,6 @@
 using System.Linq;
 using Dalamud.Plugin.Services;
+using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using Lumina.Excel.Sheets;
 using TouristAuto.Domain;
 
@@ -23,14 +24,20 @@ public sealed class PlayerProgress(IUnlockState unlockState, IDataManager data, 
     public bool IsUnlocked(Vista vista) => vista.Gate.Kind switch
     {
         GateKind.None => true,
-        GateKind.ArrFirstTwenty => catalog.Vistas
-            .Where(v => v.Index < ProgressionGates.ArrFirstGroupCount)
-            .All(IsLoggedByGame), // a game fact: simulating #1-20 must not lock #21-80
+        GateKind.ArrFirstTwenty => IsLoggedIn && ArrUnlock.SecondPartOpen(LogState(), catalog.Vistas
+            .Any(v => v.Gate.Kind == GateKind.ArrFirstTwenty && IsLoggedByGame(v))),
         GateKind.Quest => IsLoggedIn
                           && data.GetExcelSheet<Quest>().GetRowOrDefault(vista.Gate.QuestId) is { } quest
                           && unlockState.IsQuestCompleted(quest),
         _ => true,
     };
+
+    /// <summary>State of the sightseeing log kept by the game (see <see cref="ArrUnlock"/>).</summary>
+    public static unsafe byte LogState()
+    {
+        var state = PlayerState.Instance();
+        return state == null ? (byte)0 : state->SightseeingLogUnlockState;
+    }
 
     public bool CanFly(Vista vista) =>
         IsLoggedIn

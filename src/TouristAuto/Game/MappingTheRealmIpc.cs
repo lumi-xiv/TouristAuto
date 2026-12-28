@@ -85,11 +85,15 @@ public sealed class MappingTheRealmIpc(IDalamudPluginInterface pi, IPluginLog lo
             error = null;
             return trip();
         }
-        catch (IpcError e)
+        catch (Exception e)
         {
-            error = e is IpcNotReadyError
-                ? "MappingTheRealm is not installed, not loaded, or still starting."
-                : $"MappingTheRealm call failed ({e.GetType().Name}): its API may have changed.";
+            // An error inside MappingTheRealm comes wrapped, not as an IpcError.
+            error = e switch
+            {
+                IpcNotReadyError => "MappingTheRealm is not installed, not loaded, or still starting.",
+                IpcError => $"MappingTheRealm call failed ({e.GetType().Name}): its API may have changed.",
+                _ => $"MappingTheRealm failed: {(e.InnerException ?? e).Message}",
+            };
             log.Warning(e, error);
             return null;
         }
@@ -144,6 +148,11 @@ public sealed class MappingTheRealmIpc(IDalamudPluginInterface pi, IPluginLog lo
         {
             return false; // not installed: nothing of its own is moving the player
         }
+        catch (Exception e)
+        {
+            log.Debug($"MappingTheRealm did not answer: {e.Message}");
+            return false;
+        }
     }
 
     /// <summary>The trip was refused because another one is running (error code of its queue).</summary>
@@ -156,7 +165,7 @@ public sealed class MappingTheRealmIpc(IDalamudPluginInterface pi, IPluginLog lo
         {
             _stop.InvokeAction();
         }
-        catch (IpcError e)
+        catch (Exception e)
         {
             log.Debug($"MappingTheRealm Stop unavailable: {e.Message}");
         }

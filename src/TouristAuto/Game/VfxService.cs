@@ -40,12 +40,31 @@ public sealed unsafe class VfxService : IDisposable
     {
         _framework = framework;
         _log = log;
-        interop.InitializeFromAttributes(this);
+        try
+        {
+            interop.InitializeFromAttributes(this);
+        }
+        catch (Exception e)
+        {
+            // Not fatal: only the markers are missing.
+            _log.Warning(e, "The marker functions of the game were not found (game update?): no markers");
+            return;
+        }
+
+        IsAvailable = true;
         _framework.Update += OnUpdate;
     }
 
+    /// <summary>False when the game's functions were not found, usually after a game update: nothing is drawn.</summary>
+    public bool IsAvailable { get; }
+
     public void QueueSpawn(int id, string path, Vector3 position)
     {
+        if (!IsAvailable)
+        {
+            return;
+        }
+
         lock (_lock)
         {
             _queue.Enqueue(() =>
@@ -66,6 +85,11 @@ public sealed unsafe class VfxService : IDisposable
 
     public void QueueRemove(int id)
     {
+        if (!IsAvailable)
+        {
+            return;
+        }
+
         lock (_lock)
         {
             _queue.Enqueue(() => RemoveNow(id));
@@ -74,6 +98,11 @@ public sealed unsafe class VfxService : IDisposable
 
     public void QueueRemoveAll()
     {
+        if (!IsAvailable)
+        {
+            return;
+        }
+
         lock (_lock)
         {
             _queue.Enqueue(RemoveAllNow);

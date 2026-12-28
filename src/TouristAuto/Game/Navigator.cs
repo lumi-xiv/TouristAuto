@@ -267,9 +267,14 @@ public sealed class Navigator : IDisposable
         if (IsActive)
         {
             _vnav.Stop();
+            _runner.Stop(); // puts back the settings of vnavmesh and the walk mode
             _resumer.Stop();
             _placer.Stop();
             StopDriver();
+            if (_step is Step.AethernetPending or Step.AethernetRunning)
+            {
+                _lifestream.Abort();
+            }
         }
 
         _landings.Dispose();

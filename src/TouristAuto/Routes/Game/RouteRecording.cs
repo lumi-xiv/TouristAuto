@@ -51,6 +51,9 @@ public sealed class RouteRecording : IDisposable
     private int _rewindsSeen;
     private DateTime _started;
 
+    /// <summary>A recording that ended but is not on the disk yet: the zone was left, or the disk refused it.</summary>
+    private Unsaved? _unsaved;
+
     /// <param name="author">Name to sign recorded routes with ("Lumi"), or null when none is set.</param>
     /// <param name="goalOf">The place a route must reach, by route name: a recording that ends beside it ends on it.</param>
     public RouteRecording(IFramework framework, IObjectTable objects, ICondition condition, IClientState clientState,
@@ -103,6 +106,12 @@ public sealed class RouteRecording : IDisposable
             return;
         }
 
+        if (_unsaved is { } dropped)
+        {
+            _log.Info($"{_logPrefix}: unsaved recording dropped ({dropped.Route.Points.Count} points), another one starts");
+            _unsaved = null;
+        }
+
         _store.PathOf(name); // refuses a bad name now, not at the end of the recording
         _name = name;
         _territory = territory;
@@ -121,13 +130,29 @@ public sealed class RouteRecording : IDisposable
 
     public void Stop()
     {
-        if (_name is not { } name)
+        if (_name is null)
         {
+            if (_unsaved is not null)
+            {
+                SaveUnsaved();
+                return;
+            }
+
             _chat.PrintError("Nothing is being recorded.", RoutesModule.ChatTag);
             _log.Info("record stop: nothing was being recorded");
             return;
         }
 
+        if (End())
+        {
+            SaveUnsaved();
+        }
+    }
+
+    /// <summary>Ends the recording; its route waits in <see cref="_unsaved"/>. False when there is no route to keep.</summary>
+    private bool End()
+    {
+        var name = _name!;
         _name = null;
         if (!_recorder.HasRoute)
         {
@@ -135,7 +160,7 @@ public sealed class RouteRecording : IDisposable
                           + "erased): nothing saved, the current route is kept.";
             _chat.PrintError(nothing, RoutesModule.ChatTag);
             _log.Info(nothing);
-            return;
+            return false;
         }
 
         var points = _recorder.Points.ToList();
@@ -151,11 +176,25 @@ public sealed class RouteRecording : IDisposable
             FailedTriesErased = _recorder.Rewinds,
             Author = _author(),
         };
-        _store.Save(route);
-
         var message = $"{_logPrefix}: route recorded, {_recorder.Points.Count} points, {_recorder.Jumps} jumps "
                       + $"({_recorder.Points.Count(p => p.Sprint)} sprinting), {_recorder.Rewinds} failed tries erased, "
                       + $"{(DateTime.UtcNow - _started).TotalSeconds:0} s. Saved to {_store.PathOf(name)}, used from the next replay.";
+        _unsaved = new Unsaved(route, message);
+        return true;
+    }
+
+    private void SaveUnsaved()
+    {
+        var (route, message) = _unsaved!;
+        if (_store.TrySave(route) is { } problem)
+        {
+            _chat.PrintError($"{_logPrefix}: the route could not be saved ({problem}). It is kept: type /tauto record stop to try again.",
+                RoutesModule.ChatTag);
+            _log.Warning($"{_logPrefix}: recorded route not saved, {problem}");
+            return;
+        }
+
+        _unsaved = null;
         _chat.Print(message, RoutesModule.ChatTag);
         _log.Info(message);
         if (route.Author is null)
@@ -166,8 +205,27 @@ public sealed class RouteRecording : IDisposable
         Saved?.Invoke(message);
     }
 
+    /// <summary>Points of another place must not get into the route: a loading screen or another zone ends the recording.
+    /// It is not saved by itself, as it would replace the present route.</summary>
+    private void EndAway()
+    {
+        if (End())
+        {
+            _chat.PrintError($"{_logPrefix}: you left the place, the recording ended ({_unsaved!.Route.Points.Count} points). Type "
+                             + "/tauto record stop to save it, or record again to drop it.", RoutesModule.ChatTag);
+            _log.Info($"{_logPrefix}: recording ended by a loading screen or a zone change, not saved yet");
+        }
+    }
+
     private void OnUpdate(IFramework framework)
     {
+        if (_name is not null && (_clientState.TerritoryType != _territory || _condition[ConditionFlag.BetweenAreas]
+                                  || _condition[ConditionFlag.BetweenAreas51]))
+        {
+            EndAway();
+            return;
+        }
+
         if (_name is null || _objects.LocalPlayer is not { } player)
         {
             return;
@@ -215,4 +273,6 @@ public sealed class RouteRecording : IDisposable
     }
 
     private static float Horizontal(Vector3 a, Vector3 b) => new Vector2(a.X - b.X, a.Z - b.Z).Length();
+
+    private sealed record Unsaved(Route Route, string Message);
 }
