@@ -4,6 +4,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 For the versions before TouristAuto, see [Tourist](https://github.com/foophoof/Tourist) and [TouristMod](https://github.com/alydevs/TouristMod).
 
+## [0.1.0.2] - 2026-12-31
+
+### Fixed
+
+- Main window that could stay invisible when another plugin used the same window name. The route editor, "Tour" and "Jump puzzles" windows are protected in the same way
+- These four windows lose their place and size once, with this update
+
 ## [0.1.0.1] - 2026-12-28
 
 ### Fixed

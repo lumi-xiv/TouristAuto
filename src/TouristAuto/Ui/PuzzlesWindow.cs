@@ -32,7 +32,7 @@ public sealed class PuzzlesWindow : ShowableWindow
     /// <param name="busy">Why no trip can start now ("a trip is running"), or null.</param>
     public PuzzlesWindow(PluginConfig config, VistaPuzzles puzzles, RouteTally tally, Navigator navigator, TourRunner tour,
         PlayerProgress progress, Func<string?> busy, Action<Vista> editRoute)
-        : base("Jump puzzles##JumpPuzzles")
+        : base("Jump puzzles###TouristAutoJumpPuzzles")
     {
         _config = config;
         _puzzles = puzzles;

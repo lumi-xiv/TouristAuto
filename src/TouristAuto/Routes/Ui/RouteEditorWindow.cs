@@ -56,7 +56,7 @@ public sealed class RouteEditorWindow : ShowableWindow
     public RouteEditorWindow(RouteStore store, RouteOverlay overlay, RouteBench bench, IObjectTable objects,
         IClientState clientState, IPluginLog log, Func<bool> busy, Func<string?> author,
         Func<string, RouteGoal?> goalOf)
-        : base("Route editor###RouteEditor")
+        : base("Route editor###TouristAutoRouteEditor")
     {
         _store = store;
         _overlay = overlay;
@@ -105,7 +105,7 @@ public sealed class RouteEditorWindow : ShowableWindow
         var dirty = Dirty;
         ShowCloseButton = !dirty;
         RespectCloseHotkey = !dirty;
-        WindowName = $"Route editor: {_title}{(dirty ? " *" : string.Empty)}###RouteEditor";
+        WindowName = $"Route editor: {_title}{(dirty ? " *" : string.Empty)}###TouristAutoRouteEditor";
     }
 
     public override void OnClose()

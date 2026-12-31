@@ -36,7 +36,7 @@ public sealed class TourWindow : ShowableWindow
     /// <param name="busy">Why no trip can start now ("a trip is running"), or null.</param>
     public TourWindow(PluginConfig config, Action saveConfig, AutoTour tour, VistaCatalog catalog, PlayerProgress progress,
         Navigator navigator, CheckRecorder checks, Func<IReadOnlyList<Vista>> shown, Func<string?> busy)
-        : base("Tour##Tour")
+        : base("Tour###TouristAutoTour")
     {
         _config = config;
         _saveConfig = saveConfig;
