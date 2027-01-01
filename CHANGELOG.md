@@ -4,6 +4,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 For the versions before TouristAuto, see [Tourist](https://github.com/foophoof/Tourist) and [TouristMod](https://github.com/alydevs/TouristMod).
 
+## [0.1.0.3] - 2027-01-01
+
+### Changed
+
+- vnavmesh is no longer needed: its author declared it obsolete, and MappingTheRealm now does its part. "Tour" and "Jump puzzles" work without it. If you keep it enabled, it is still used
+
 ## [0.1.0.2] - 2026-12-31
 
 ### Fixed

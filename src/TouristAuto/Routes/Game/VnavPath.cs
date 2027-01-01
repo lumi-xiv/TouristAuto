@@ -90,7 +90,7 @@ public sealed class VnavPath(IDalamudPluginInterface pi, IPluginLog log)
         catch (IpcError e)
         {
             LastError = e is IpcNotReadyError
-                ? "vnavmesh is not installed or not loaded."
+                ? "MappingTheRealm does not answer the vnavmesh calls. Check that it is loaded, then type \"/mtr vnavipc on\"."
                 : $"vnavmesh {name} call failed ({e.GetType().Name}): its API may have changed.";
             log.Debug($"vnavmesh {name} unavailable: {e.Message}");
             return false;

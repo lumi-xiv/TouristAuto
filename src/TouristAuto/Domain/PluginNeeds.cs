@@ -25,15 +25,16 @@ public enum NeedState
 /// <param name="Without">What happens without it.</param>
 public sealed record PluginNeed(string InternalName, NeedLevel Level, IReadOnlyList<string> Repositories, string Website, string Use, string Without);
 
-/// <summary>The other plugins this one works with, and whether they are there.</summary>
+/// <summary>
+/// The other plugins this one works with, and whether they are there. Not vnavmesh, although its calls are still used:
+/// its author declared it obsolete on 30/12/2026, and MappingTheRealm answers these calls when it is not there.
+/// </summary>
 public static class PluginNeeds
 {
     public static IReadOnlyList<PluginNeed> All { get; } =
     [
         new("MappingTheRealm", NeedLevel.Required, ["https://love.puni.sh/ment.json"], "https://github.com/PunishXIV/MappingTheRealm",
-            "Does the trips to the vistas.", "Slower trips, with vnavmesh alone."),
-        new("vnavmesh", NeedLevel.Required, ["https://puni.sh/api/repository/veyn"], "https://github.com/awgil/ffxiv_navmesh",
-            "Plays the jump puzzles, and takes over a trip that MappingTheRealm could not do.", "No jump puzzles, and no second try for a failed trip."),
+            "Does the trips to the vistas, and walks the recorded routes of the jump puzzles.", "No tour and no jump puzzles."),
         new("Lifestream", NeedLevel.Recommended,
             [
                 "https://raw.githubusercontent.com/NightmareXIV/MyDalamudPlugins/main/pluginmaster.json",

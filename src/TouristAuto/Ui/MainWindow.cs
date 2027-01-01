@@ -400,7 +400,7 @@ public sealed class MainWindow : Window
             ImGui.SetTooltip(_recording.IsRecording
                 ? "A route is being recorded: stop it first, or the trip would be recorded too."
                 : "Do this vista: MappingTheRealm does the trip, then the recorded route if there is one, and the emote.\n"
-                             + "If MappingTheRealm fails, the trip goes on with vnavmesh.\n"
+                             + "If that trip fails, a simpler one is tried from there.\n"
                              + "On a vista you already logged, this is a replay (the game does not log it twice).");
         }
 

@@ -50,8 +50,7 @@ All 340 vistas were reached and checked in game with version 0.1.0.0, on one com
 
 | Plugin | | What for |
 | --- | --- | --- |
-| [MappingTheRealm](https://github.com/PunishXIV/MappingTheRealm) | required | the trips to the vistas |
-| [vnavmesh](https://github.com/awgil/ffxiv_navmesh) | required | the recorded jump routes, and a second try when a trip fails |
+| [MappingTheRealm](https://github.com/PunishXIV/MappingTheRealm) | required | the trips to the vistas, and walking the recorded jump routes |
 | [Lifestream](https://github.com/NightmareXIV/Lifestream) | recommended | the aethernet in cities; 16 vistas cannot be reached without it |
 | [NotificationMaster](https://github.com/NightmareXIV/NotificationMaster) | optional | Windows notifications |
 

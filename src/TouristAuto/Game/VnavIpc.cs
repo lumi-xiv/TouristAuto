@@ -131,7 +131,7 @@ public sealed class VnavIpc(IDalamudPluginInterface pi, IPluginLog log)
         {
             // IpcNotReadyError (plugin absent) and signature mismatches (vnavmesh API changed) both derive from IpcError.
             LastError = e is IpcNotReadyError
-                ? "vnavmesh is not installed or not loaded."
+                ? "MappingTheRealm does not answer the vnavmesh calls. Check that it is loaded, then type \"/mtr vnavipc on\"."
                 : $"vnavmesh {name} call failed ({e.GetType().Name}): its API may have changed.";
             log.Debug($"vnavmesh {name} unavailable: {e.Message}");
             return false;
