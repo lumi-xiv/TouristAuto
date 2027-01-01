@@ -56,7 +56,7 @@ All 340 vistas were reached and checked in game with version 0.1.0.0, on one com
 
 `/tauto plugins` shows which ones are missing:
 
-![The plugins window: three plugins found, NotificationMaster missing with a button to install it](docs/images/plugins.jpg)
+![The plugins window: two plugins found, NotificationMaster missing with a button to install it](docs/images/plugins.jpg)
 
 ## Commands
 
