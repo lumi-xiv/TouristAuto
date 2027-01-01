@@ -348,6 +348,46 @@ public static class RouteLegs
         return waypoints;
     }
 
+    /// <summary>How close MappingTheRealm comes to a point when it answers for vnavmesh: fixed in its code, and it has
+    /// no <c>Path.SetTolerance</c> to ask for less.</summary>
+    public const float FixedTolerance = 0.25f;
+
+    /// <summary>
+    /// The same points, the last one moved on along the way to it, for a walk that stops <see cref="FixedTolerance"/>
+    /// short of it instead of <paramref name="asked"/>: the player then stops as close to the real point as asked.
+    /// </summary>
+    /// <param name="player">Where the player is: the way to the last point starts there when no other point tells it.</param>
+    public static List<Vector3> AimPastStop(IReadOnlyList<Vector3> waypoints, Vector3 player, float asked)
+    {
+        var aimed = waypoints.ToList();
+        if (aimed.Count == 0)
+        {
+            return aimed;
+        }
+
+        // A point closer to the stop than the tolerance is passed from afar: the way comes from the one before it.
+        var stop = aimed[^1];
+        var from = player;
+        for (var i = aimed.Count - 2; i >= 0; i--)
+        {
+            if (Ground(aimed[i], stop).Length() > FixedTolerance)
+            {
+                from = aimed[i];
+                break;
+            }
+        }
+
+        var way = Ground(from, stop);
+        if (way.Length() < 0.01f)
+        {
+            return aimed; // already on it: no way to speak of
+        }
+
+        var past = Vector2.Normalize(way) * (FixedTolerance - asked);
+        aimed[^1] = new Vector3(stop.X + past.X, stop.Y, stop.Z + past.Y);
+        return aimed;
+    }
+
     private static void AddOverrun(List<Vector3> waypoints, IReadOnlyList<RoutePoint> route, int landingIndex, float overrun)
     {
         var landing = route[landingIndex].At;

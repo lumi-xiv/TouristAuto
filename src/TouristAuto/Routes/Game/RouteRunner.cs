@@ -278,7 +278,7 @@ public sealed class RouteRunner(IObjectTable objects, ICondition condition, IPlu
         _takeoffAt = null;
         _runUpStop = null;
         _standingTakeoff = null;
-        if (!StartLeg(route, _from))
+        if (!StartLeg(route, _from, player.Position))
         {
             return;
         }
@@ -386,7 +386,7 @@ public sealed class RouteRunner(IObjectTable objects, ICondition condition, IPlu
             }
 
             _legPending = false;
-            if (!StartLeg(route, _legEnd, player.Position))
+            if (!StartLeg(route, _legEnd, player.Position, landed: true))
             {
                 return;
             }
@@ -549,17 +549,18 @@ public sealed class RouteRunner(IObjectTable objects, ICondition condition, IPlu
 
     /// <summary>Sends vnavmesh the leg of the route starting at point <paramref name="from"/> (up to the landing of
     /// its jump). False, and the replay failed, when vnavmesh refuses it.</summary>
-    /// <param name="landedAt">Where the player just landed: the points of the leg already passed are not walked back to.</param>
-    private bool StartLeg(IReadOnlyList<RoutePoint> route, int from, Vector3? landedAt = null)
+    /// <param name="landed">The player just landed at <paramref name="position"/>: the points of the leg already passed are
+    /// not walked back to.</param>
+    private bool StartLeg(IReadOnlyList<RoutePoint> route, int from, Vector3 position, bool landed = false)
     {
         var skipped = 0;
+        var stops = true;
         List<Vector3> waypoints;
         if (from == _from && route[from].Jump && route[from].Standing && State == RunnerState.Preparing)
         {
             // Replay started on the takeoff of a jump made from standing still: only step onto it, the jump starts
             // there (a leg up to the landing would walk the player off the edge without jumping).
             _legEnd = from;
-            vnav.SetTolerance(StandingTolerance);
             waypoints = [route[from].At];
         }
         else if (RouteLegs.IsRunUpTakeoff(route, from) && _routePlayer?.RunUpGo != true)
@@ -567,7 +568,6 @@ public sealed class RouteRunner(IObjectTable objects, ICondition condition, IPlu
             // On the takeoff of a jump after a short run-up (landed on it, or the replay starts there): step onto it
             // and stop; the route player says when the player stands still, then the run-up starts.
             _legEnd = from;
-            vnav.SetTolerance(StandingTolerance);
             waypoints = [route[from].At];
         }
         else
@@ -575,15 +575,21 @@ public sealed class RouteRunner(IObjectTable objects, ICondition condition, IPlu
             _legEnd = RouteLegs.End(route, from);
             // A leg ending on a jump made from standing still or after a short run-up stops on its takeoff point:
             // closer than the usual tolerance.
-            var stops = _legEnd > from && ((route[_legEnd].Jump && route[_legEnd].Standing) || RouteLegs.IsRunUpTakeoff(route, _legEnd));
-            vnav.SetTolerance(stops ? StandingTolerance : ClimbTolerance);
+            stops = _legEnd > from && ((route[_legEnd].Jump && route[_legEnd].Standing) || RouteLegs.IsRunUpTakeoff(route, _legEnd));
             waypoints = RouteLegs.Waypoints(route, from);
-            if (landedAt is { } landed)
+            if (landed)
             {
-                var ahead = RouteLegs.WaypointsAfterLanding(route, from, landed, JumpReach);
+                var ahead = RouteLegs.WaypointsAfterLanding(route, from, position, JumpReach);
                 skipped = waypoints.Count - ahead.Count;
                 waypoints = ahead;
             }
+        }
+
+        // MappingTheRealm answers for vnavmesh without the tolerance: it would stop too short of the takeoff point.
+        var aimedPast = !vnav.SetTolerance(stops ? StandingTolerance : ClimbTolerance) && stops;
+        if (aimedPast)
+        {
+            waypoints = RouteLegs.AimPastStop(waypoints, position, StandingTolerance);
         }
 
         if (!vnav.MoveAlong(waypoints))
@@ -593,7 +599,8 @@ public sealed class RouteRunner(IObjectTable objects, ICondition condition, IPlu
         }
 
         log.Info($"{_prefix}: leg of points {from + 1}-{_legEnd + 1}/{route.Count}"
-                 + (skipped > 0 ? $", landed past {skipped} of them (not walked back to)" : string.Empty));
+                 + (skipped > 0 ? $", landed past {skipped} of them (not walked back to)" : string.Empty)
+                 + (aimedPast ? ", aimed a little past the stop" : string.Empty));
         return true;
     }
 
