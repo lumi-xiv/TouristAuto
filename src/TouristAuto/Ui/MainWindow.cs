@@ -11,6 +11,7 @@ using Dalamud.Interface.Utility;
 using Dalamud.Interface.Utility.Raii;
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin.Services;
+using Dalamud.Utility;
 using TouristAuto.Config;
 using TouristAuto.Domain;
 using TouristAuto.Game;
@@ -113,6 +114,14 @@ public sealed class MainWindow : Window
         Size = new Vector2(380, 480);
         SizeCondition = ImGuiCond.FirstUseEver;
         IsOpen = config.OpenOnStart;
+
+        TitleBarButtons.Add(new TitleBarButton
+        {
+            Icon = FontAwesomeIcon.Heart,
+            IconOffset = new Vector2(2, 1),
+            ShowTooltip = () => ImGui.SetTooltip("Support TouristAuto on Ko-fi"),
+            Click = _ => Util.OpenLink(SupportLink.Url),
+        });
     }
 
     private sealed record Row(Vista Vista, bool Complete, bool Unlocked, bool Available, AvailabilityWindow? Window, float? Distance);
