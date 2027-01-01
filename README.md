@@ -89,6 +89,10 @@ The weather forecast is ported from [FFXIVWeather.Lumina](https://github.com/kar
 
 If you only want to know when vistas are open, without any automation, use the original Tourist: it is in the official plugin list.
 
+## Support
+
+TouristAuto is free. If you like it, you can [leave a tip on Ko-fi](https://ko-fi.com/lumi_xiv). Tips unlock nothing: everyone gets the same plugin.
+
 ## Licence
 
 [EUPL-1.2](LICENSE), like the projects it comes from.
